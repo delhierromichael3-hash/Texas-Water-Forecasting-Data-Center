@@ -1,0 +1,4 @@
+control,training_mean,training_min,training_max,comparison_months_outside_training_range,coefficient_unit
+temperature_F,68.20874173985537,45.00631740235738,90.17733027322205,0,billion gallons per degree Fahrenheit
+precipitation_in,3.2323233594605107,0.3060443627459627,14.082123381950447,0,billion gallons per inch of monthly precipitation
+population_million,16.911170416666668,15.316933,18.200977,48,billion gallons per million residents

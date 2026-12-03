@@ -1,0 +1,14 @@
+Statistic,"ETS(A,A,A)
+Unadjusted","ETSX(A,A,A)
+With controls"
+Weather/population controls,No,Yes
+Temperature (°F),—,0.201
+Precipitation (inches),—,-0.824
+Population (millions),—,-8.255
+AIC,713.497,681.678
+BIC,763.671,737.428
+Validation MAE,1.856,2.125
+Validation RMSE,2.479,2.647
+Mean actual minus forecast,0.422,-0.600
+"Approx. Ljung–Box p, 12 lags",—,0.1168
+"Approx. Ljung–Box p, 24 lags",—,0.1750

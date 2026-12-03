@@ -1,0 +1,2 @@
+case,sample_start,sample_end,candidate_count,strongest_candidate,QLR,bootstrap_p,bootstrap_repetitions,exceedances,monte_carlo_SE,monte_carlo_binomial_lower_95,monte_carlo_binomial_upper_95,old_January_only_p,null_AR1,null_seasonal_MA,largest_absolute_alternative_AR1
+original_training,2010-01,2021-12,73,2015-07-01,3.417255549155584,0.455,199,90,0.03530021993753284,0.3817719493045213,0.5241942047421478,0.835,0.5410671830201086,-0.9996501178372381,0.5585805535453405

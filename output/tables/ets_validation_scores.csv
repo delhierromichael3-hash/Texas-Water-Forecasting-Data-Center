@@ -1,0 +1,2 @@
+model,MAE,RMSE,mean_actual_minus_forecast,converged,AIC_record_only,BIC_record_only,validation_months,information_set
+"ETS(A,A,A)",1.8560724683703549,2.479397442683985,0.4222154742568991,True,713.4966128525305,763.6714642226073,24,unadjusted intake-only benchmark

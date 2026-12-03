@@ -1,0 +1,5 @@
+{
+  "all_replication_IDs_present": true,
+  "unresolved_failed_replications": 0,
+  "note": "The failure file is retained as numerical-run history; all final tests contain every requested replication."
+}

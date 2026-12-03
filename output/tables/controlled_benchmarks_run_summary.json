@@ -1,0 +1,224 @@
+{
+  "data_sha256": "21764866a1c4ba56f1302c585958b678876fb254519dc324f01a9df206e36b6f",
+  "initial_training": [
+    "2010-01",
+    "2019-12"
+  ],
+  "validation": [
+    "2020-01",
+    "2021-12"
+  ],
+  "final_training": [
+    "2010-01",
+    "2021-12"
+  ],
+  "comparison": [
+    "2022-01",
+    "2025-12"
+  ],
+  "stages": {
+    "validation": {
+      "ETSX_smoothing": [
+        0.4234161508055404,
+        4.234161508055404e-05,
+        5.765838491944596e-05
+      ],
+      "ETSX_initial_states": [
+        43.61659087196681,
+        0.2104782562878473,
+        -3.3408394543797764,
+        -9.181666568463914,
+        -4.418231138511953,
+        -2.9601594604850145,
+        2.658912077437088,
+        2.8799233669810356,
+        9.157022255339932,
+        12.498272882811607,
+        5.492747496754092,
+        3.7022473149358195,
+        -4.6707548203340234
+      ],
+      "ETSX_log_likelihood": -320.8388962362753,
+      "ETSX_AIC": 681.6777924725505,
+      "ETSX_BIC": 737.4276273281914,
+      "ETSX_parameter_count_including_variance": 20,
+      "ETSX_profile_condition_number": 271.6164131457833,
+      "ETSX_optimizer_attempts": [
+        {
+          "method": "L-BFGS-B",
+          "start": [
+            0.51117779264228,
+            0.0001,
+            0.0001
+          ],
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "objective": 2.5094378708619107,
+          "iterations": 4
+        },
+        {
+          "method": "L-BFGS-B",
+          "start": [
+            0.3,
+            0.03,
+            0.05
+          ],
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "objective": 2.5094378708619094,
+          "iterations": 8
+        }
+      ],
+      "controls_center": {
+        "temperature_F": 68.16228365962908,
+        "precipitation_in": 3.225000558860725,
+        "population_million": 16.6676292
+      },
+      "controls_scale": {
+        "temperature_F": 13.15181351928622,
+        "precipitation_in": 2.3251396094120094,
+        "population_million": 0.8356037653878543
+      },
+      "controlled_naive_condition_number": 5.310505148942651,
+      "SAR_optimizer_attempts": {
+        "Month dummies + AR1": [
+          {
+            "optimizer": "lbfgs",
+            "converged": true,
+            "finite_fit": true,
+            "log_likelihood": -314.76138958503884,
+            "warnings": []
+          }
+        ],
+        "AR1 + seasonal AR1": [
+          {
+            "optimizer": "lbfgs",
+            "converged": true,
+            "finite_fit": true,
+            "log_likelihood": -350.4131437352169,
+            "warnings": []
+          }
+        ],
+        "Adjusted SARIMA": [
+          {
+            "optimizer": "lbfgs",
+            "converged": true,
+            "finite_fit": true,
+            "log_likelihood": -302.8072242149517,
+            "warnings": []
+          }
+        ]
+      }
+    },
+    "final": {
+      "ETSX_smoothing": [
+        0.3989550681935481,
+        3.989550681935481e-05,
+        6.010449318064519e-05
+      ],
+      "ETSX_initial_states": [
+        40.9922307059083,
+        0.19048845415343796,
+        -3.339495792745379,
+        -8.561125402470891,
+        -3.755278043533279,
+        -1.9521287987296456,
+        4.0629413880847105,
+        4.746647465289783,
+        10.456113005060633,
+        13.500850692289799,
+        6.5893765018540975,
+        4.884777148808626,
+        -3.552617021836557
+      ],
+      "ETSX_log_likelihood": -380.376234705887,
+      "ETSX_AIC": 800.752469411774,
+      "ETSX_BIC": 860.148735403294,
+      "ETSX_parameter_count_including_variance": 20,
+      "ETSX_profile_condition_number": 244.29021961686192,
+      "ETSX_optimizer_attempts": [
+        {
+          "method": "L-BFGS-B",
+          "start": [
+            0.4825651454367524,
+            0.0001,
+            0.0001
+          ],
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "objective": 2.4451261933946413,
+          "iterations": 5
+        },
+        {
+          "method": "L-BFGS-B",
+          "start": [
+            0.3,
+            0.03,
+            0.05
+          ],
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "objective": 2.4451261933946413,
+          "iterations": 7
+        }
+      ],
+      "controls_center": {
+        "temperature_F": 68.20874173985537,
+        "precipitation_in": 3.2323233594605107,
+        "population_million": 16.911170416666668
+      },
+      "controls_scale": {
+        "temperature_F": 12.967905658914995,
+        "precipitation_in": 2.2358219653324456,
+        "population_million": 0.937704330818663
+      },
+      "controlled_naive_condition_number": 4.916672647569563,
+      "SAR_optimizer_attempts": {
+        "Month dummies + AR1": [
+          {
+            "optimizer": "lbfgs",
+            "converged": true,
+            "finite_fit": true,
+            "log_likelihood": -372.5419660528119,
+            "warnings": []
+          }
+        ],
+        "AR1 + seasonal AR1": [
+          {
+            "optimizer": "lbfgs",
+            "converged": true,
+            "finite_fit": true,
+            "log_likelihood": -412.4296558202675,
+            "warnings": []
+          }
+        ],
+        "Adjusted SARIMA": [
+          {
+            "optimizer": "lbfgs",
+            "converged": true,
+            "finite_fit": true,
+            "log_likelihood": -362.1627010143628,
+            "warnings": []
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "ETSX": "y_t=X_t*beta+z_t; z_t has additive ETS(A,A,A) innovations. Static regression coefficients, initial states and smoothing coefficients are fitted jointly by Gaussian likelihood. Linear parameters are profiled analytically for each smoothing vector. The final seasonal initial state is fixed at zero for identification. Recursion is independently checked against statsmodels ETS.",
+    "controlled_naive": "y_t=X_t*beta+u_t; u_t=u_(t-12)+innovation_t. Coefficients are fitted from seasonal differences on the training sample. Fixed-origin forecasts repeat the last residual year and add supplied future regression effects. This is not plain seasonal naive.",
+    "information": "All adjusted models receive the same observed temperature, precipitation and annual population estimates. Population is repeated within each year; weather weights are frozen in script 03. Plain ETS and seasonal naive are explicitly unadjusted benchmarks.",
+    "no_leakage": "Training-only means and scales. No post-cutoff intake is used to estimate or update forecasts. There is no automatic specification selection using 2022\u20132025 outcomes.",
+    "exploratory": "These controls and specifications respond to feedback after earlier validation/comparison outcomes were viewed. Results are exploratory; the reused validation period is not an untouched confirmatory test.",
+    "intervals": "Pointwise two-sided 95% Gaussian prediction intervals conditional on fitted parameters and supplied controls. Parameter/control uncertainty is excluded; these are not simultaneous bands. Annual interval endpoints are not summed.",
+    "diagnostics": "ETSX and controlled-naive Ljung\u2013Box p-values use model_df=0 without a fitted-parameter correction. They are approximate descriptive checks; inspect residual ACF and do not treat them as exact calibrated tests.",
+    "AIC": "ETSX parameter count includes all free initial states, smoothing parameters, three regression coefficients and variance. Its native known-initial-state ETS wrapper AIC must not be reported as the joint ETSX AIC. Information criteria are not ranked across different integration/initialization schemes.",
+    "identification": "ETS trend/seasonal states can overlap with trending population and seasonal temperature; coefficients are predictive associations, not causal effects. All post-2021 population values exceed the pre-2022 training range. No univariate conditional coefficient p-values are substituted for a joint covariance analysis.",
+    "QLR": "The earlier QLR tested a January level-shift search under the original unadjusted SARIMA. It does not establish a controlled structural break, identify a cause, or prove a data-center effect. It is not rerun or reinterpreted as such here.",
+    "evidence": "Positive forecast gaps and band exceedances are distinct results. Exceedance counts are descriptive and serially dependent. A smaller adjusted gap is not a causal share explained by weather/population. Neither a remaining gap nor an observation within a band proves a data-center effect or no effect."
+  },
+  "references": {
+    "ETSX": "https://openforecast.org/adam/ADAMX.html",
+    "ETS_recursion_and_intervals": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.exponential_smoothing.ets.ETSModel.html"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "observed_candidate_searches_checked": 3,
+  "monthly_candidate_fits_checked": 267,
+  "complete_bootstrap_searches_checked": 6,
+  "largest_absolute_change_in_observed_maximum_LR": 0.000009841171163759377,
+  "largest_absolute_change_in_verified_bootstrap_maximum_LR": 0.00003496034764793876,
+  "same_observed_maximizing_dates": true,
+  "same_bootstrap_exceedance_indicators_in_verified_searches": true,
+  "largest_individual_candidate_LR_change": 0.011358153476749067,
+  "individual_candidate_note": "The null-based start improved this nonmaximizing full-sample candidate fit; the overall maximizing date and statistic were unaffected to reported precision.",
+  "method": "Same likelihood, parameter space, monthly grid, data, and simulation design. Bootstrap alternatives start from fitted null parameters; seasonal MA initial guesses are moved slightly inside the allowed boundary, and remain free to be estimated. The maximizing candidate is independently refitted from the original default start. Nonconverged or sub-null fits are retried rather than silently accepted."
+}

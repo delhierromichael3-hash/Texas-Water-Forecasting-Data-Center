@@ -1,0 +1,85 @@
+{
+  "model_equation": "intake_t = constant + calendar-month effects + weather/population controls + beta*time_years + u_t; u_t = phi*u_(t-1) + innovation_t",
+  "order": [
+    1,
+    0,
+    0
+  ],
+  "seasonal_order": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "validation_time": {
+    "origin": "2010-01",
+    "training_mean_elapsed_years": 4.958333333333333,
+    "coefficient_unit": "billion gallons per month per elapsed year",
+    "training_months": 120,
+    "forecast_months": 24
+  },
+  "final_time": {
+    "origin": "2010-01",
+    "training_mean_elapsed_years": 5.958333333333333,
+    "coefficient_unit": "billion gallons per month per elapsed year",
+    "training_months": 144,
+    "forecast_months": 48
+  },
+  "validation_optimizer_attempts": {
+    "Month dummies + AR1": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -314.76138958503884,
+        "warnings": []
+      }
+    ],
+    "Month dummies + AR1 + linear trend": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -314.7536594784259,
+        "warnings": [
+          "'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead"
+        ]
+      }
+    ]
+  },
+  "final_optimizer_attempts": {
+    "Month dummies + AR1": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -372.5419660528119,
+        "warnings": []
+      }
+    ],
+    "Month dummies + AR1 + linear trend": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -372.5416661897449,
+        "warnings": []
+      }
+    ]
+  },
+  "interpretation": {
+    "detrending": "Linear time is an exogenous regressor jointly estimated with controls, month effects and AR(1) errors. Predictions are already in original intake units; no external trend subtraction or extra add-back is applied.",
+    "stationarity": "This is a candidate deterministic-trend specification with stationary AR(1) errors, not proof that the observed series is trend-stationary. The earlier ADF/KPSS constant-plus-trend evidence is inconclusive; the ADF regression also had a residual-correlation flag.",
+    "inference": "No off-the-shelf ADF/KPSS p-values are calculated on fitted/detrended regression residuals. Reported time-coefficient p-values are approximate model-based coefficient tests, not unit-root tests.",
+    "population": "Population remains in both models. High time/population overlap weakens separate coefficient identification; neither coefficient is interpreted causally.",
+    "leakage": "Validation fits and control/time centering use 2010\u20132019 only. Final fits and centering use 2010\u20132021 only. No later intake updates either forecast; county weather weights remain fixed from script 03.",
+    "exploratory": "This single sensitivity was added in response to draft feedback after earlier post-2021 results had been viewed. It is exploratory, not an untouched confirmatory test or a new model-order search.",
+    "selection": "No final model is automatically selected or chosen for producing a preferred 2022\u20132025 gap.",
+    "intervals": "Pointwise 95% prediction intervals condition on observed weather/population and fixed fitted parameters; they exclude parameter/control uncertainty and are not simultaneous 48-month bands.",
+    "gaps": "Annual gaps sum monthly actual-minus-predicted values. Exceedance counts and gap slopes are descriptive, not independent significance tests or causal data-center effects.",
+    "likelihood": "AIC/BIC comparisons in this two-model sensitivity use identical undifferenced outcomes and likelihood setup; do not rank them directly against the seasonally differenced models."
+  },
+  "references": {
+    "regression_with_ARMA_errors": "https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_sarimax_faq.html"
+  }
+}

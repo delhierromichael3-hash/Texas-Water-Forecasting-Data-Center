@@ -1,0 +1,9 @@
+stage,model,lag,lb_pvalue_uncorrected_approximate,note
+2020–2021 validation,"ETSX(A,A,A) + controls",12,0.11679925839915108,"No parameter df correction; descriptive residual check, not an exact calibrated test."
+2020–2021 validation,"ETSX(A,A,A) + controls",24,0.17497714548329016,"No parameter df correction; descriptive residual check, not an exact calibrated test."
+2020–2021 validation,Regression + seasonal-naive errors,12,3.271492091230277e-14,"No parameter df correction; descriptive residual check, not an exact calibrated test."
+2020–2021 validation,Regression + seasonal-naive errors,24,6.428084816896776e-15,"No parameter df correction; descriptive residual check, not an exact calibrated test."
+2022–2025 comparison,"ETSX(A,A,A) + controls",12,0.02832741487219414,"No parameter df correction; descriptive residual check, not an exact calibrated test."
+2022–2025 comparison,"ETSX(A,A,A) + controls",24,0.051061484712794446,"No parameter df correction; descriptive residual check, not an exact calibrated test."
+2022–2025 comparison,Regression + seasonal-naive errors,12,4.7947346728234023e-17,"No parameter df correction; descriptive residual check, not an exact calibrated test."
+2022–2025 comparison,Regression + seasonal-naive errors,24,8.761879901288319e-17,"No parameter df correction; descriptive residual check, not an exact calibrated test."

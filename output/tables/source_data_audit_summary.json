@@ -1,0 +1,26 @@
+{
+  "input": "HistoricalMunicipal_A-P_monthly_combined.zip",
+  "all_source_rows": 2979504,
+  "first_year": 1955,
+  "last_year": 2025,
+  "utility_count_definition": "Distinct TWDB survey numbers with Ground Water or Surface Water records; not restricted to the 33-county sample or to nonblank intake.",
+  "water_type_share_definition": "Percent of source records, not percent of water volume.",
+  "supply_type_record_counts": {
+    "SS": 2273532,
+    "Pur": 705972
+  },
+  "paper_coverage_years": [
+    {
+      "year": 2001,
+      "utilities_with_nonreuse_records": 3751
+    },
+    {
+      "year": 2006,
+      "utilities_with_nonreuse_records": 2134
+    },
+    {
+      "year": 2010,
+      "utilities_with_nonreuse_records": 3833
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+model,lag,lb_statistic,lb_pvalue_approximate,arma_df_adjustment,diagnostic_observations,discarded_initial_months,stage
+Month dummies + AR1,12,9.890333663034411,0.5402779408449101,1,108,12,2020–2021 validation
+Month dummies + AR1,24,16.79253263327852,0.8193066544325027,1,108,12,2020–2021 validation
+Month dummies + AR1 + linear trend,12,9.890006205523177,0.5403075500666354,1,108,12,2020–2021 validation
+Month dummies + AR1 + linear trend,24,16.871122820550138,0.8155275534116424,1,108,12,2020–2021 validation
+Month dummies + AR1,12,11.05642387234172,0.43854844153669215,1,132,12,2022–2025 sensitivity
+Month dummies + AR1,24,17.59816441042846,0.7789062811277666,1,132,12,2022–2025 sensitivity
+Month dummies + AR1 + linear trend,12,11.0621681345678,0.43806982185511045,1,132,12,2022–2025 sensitivity
+Month dummies + AR1 + linear trend,24,17.61882198783719,0.7778244594902045,1,132,12,2022–2025 sensitivity

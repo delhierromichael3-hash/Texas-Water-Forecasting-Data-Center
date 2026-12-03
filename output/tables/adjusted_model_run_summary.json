@@ -1,0 +1,142 @@
+{
+  "training": [
+    "2010-01",
+    "2019-12"
+  ],
+  "validation": [
+    "2020-01",
+    "2021-12"
+  ],
+  "training_months": 120,
+  "validation_months": 24,
+  "forecast_origin": "2019-12",
+  "post_2021_data_used": false,
+  "lowest_validation_RMSE_converged_adjusted_model": "AR1 + seasonal AR1",
+  "final_model_selected": false,
+  "common_discarded_residual_months": 12,
+  "optimizer_attempts": {
+    "Month dummies + AR1": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -314.76138958503884,
+        "warnings": []
+      }
+    ],
+    "Adjusted SARIMA": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -302.8072242149517,
+        "warnings": []
+      }
+    ],
+    "SARIMA + ordinary MA1": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -302.6704971142673,
+        "warnings": []
+      }
+    ],
+    "AR1 + seasonal AR1": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -350.4131437352169,
+        "warnings": []
+      }
+    ]
+  },
+  "model_specifications": {
+    "Month dummies + AR1": {
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "month_dummies": true,
+      "constant": true,
+      "arma_df": 1
+    },
+    "Adjusted SARIMA": {
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        12
+      ],
+      "month_dummies": false,
+      "constant": false,
+      "arma_df": 2
+    },
+    "SARIMA + ordinary MA1": {
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        12
+      ],
+      "month_dummies": false,
+      "constant": false,
+      "arma_df": 3
+    },
+    "AR1 + seasonal AR1": {
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "month_dummies": false,
+      "constant": true,
+      "arma_df": 2
+    }
+  },
+  "definitions": {
+    "evaluation": "Fixed-origin predictions for the entire validation window, without updating using validation intake. Both adjusted models receive observed validation weather and population. This is conditional retrospective evaluation, not a real-time forecast of unknown controls.",
+    "controls": "Temperature in Fahrenheit, precipitation in inches, population in millions. Centering means use initial training only. Coefficients retain the stated per-unit interpretation.",
+    "seasonality": "The month-dummy model includes a constant and eleven calendar-month indicators, with January omitted. The seasonal-difference models have no constant or month dummies, which seasonal differencing would remove. The no-difference seasonal-AR model includes a constant and no month dummies. All use the same three controls.",
+    "trend": "No additional linear time trend is included alongside strongly trending population. This does not establish trend stationarity or identify a causal population effect. Levels-regression assumptions remain subject to diagnostics and sensitivity analysis.",
+    "integration": "Seasonal differencing is handled inside SARIMAX; no controls or outcomes are manually differenced first. Predictions are returned in the original intake units.",
+    "naive": "Repeats the last twelve TRAINING observations for all validation horizons. Validation intake is never used to update it. No baseline prediction intervals are computed.",
+    "information_criteria": "AIC and BIC are recorded but not used to compare these different differencing orders/likelihood initializations. Use validation errors and adequacy checks for this comparison.",
+    "residuals": "One-step training innovations, standardized by their forecast standard deviations, after discarding a common initialization period. These are not the fixed-origin validation errors.",
+    "ljung_box": "Approximate Ljung-Box tests at lags 12 and 24, with an explicit adjustment for AR/MA terms including seasonal terms (1, 2, 3, and 2). Regression coefficients and variance are not subtracted. Degrees-of-freedom choices in seasonal regression models are heuristic; inspect innovation ACF as well.",
+    "ordinary_MA_sensitivity": "SARIMA(1,0,1)(0,1,1)[12] adds one ordinary MA term to the original adjusted SARIMA candidate, as requested in the feedback. Training, controls, and fixed-origin validation are unchanged. It is a bounded specification check, not an automated order search.",
+    "seasonal_AR_sensitivity": "SARIMAX(1,0,0)(1,0,0)[12] uses ordinary AR(1) and seasonal AR(1) errors, a regression constant, and the same controls. It contains no MA term, month dummies, ordinary differencing, or seasonal differencing. This is a separate seasonal treatment, not a term automatically added to the old seasonal-difference model.",
+    "intervals": "Conditional 95% model-based prediction intervals include future innovation/state uncertainty with parameters fixed. They exclude parameter-estimation uncertainty and uncertainty in the supplied controls. Empirical validation coverage uses only 24 months.",
+    "boundary_flag": "Seasonal MA <= -0.98 is a descriptive proximity-to-minus-one flag, not a formal hypothesis test or proof of over-differencing. Parameter standard errors near the boundary can be unreliable.",
+    "selection": "Lowest validation RMSE is provisional and restricted to converged adjusted fits. It is not a significance test, final model selection, or a 2022\u20132025 effect estimate."
+  },
+  "references": {
+    "SARIMAX": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html",
+    "Ljung_Box": "https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html",
+    "degrees_of_freedom": "https://robjhyndman.com/hyndsight/ljung_box_df.html"
+  }
+}

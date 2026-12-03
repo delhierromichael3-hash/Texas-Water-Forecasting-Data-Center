@@ -1,0 +1,31 @@
+{
+  "sample_changed": false,
+  "intended_counties": 33,
+  "counties_with_any_self_supplied_intake": 31,
+  "counties_without_self_supplied_intake": [
+    "CHILDRESS",
+    "SHACKELFORD"
+  ],
+  "training_cohort_pairs": 691,
+  "comparison_months_with_incomplete_training_cohort": 48,
+  "comparison_months": 48,
+  "continuing_reporters_ranked": 800,
+  "continuing_reporters_with_positive_increases": 561,
+  "largest_increases_source_audited": 10,
+  "largest_increases_combined_billion_gallons": 79.76584907399995,
+  "largest_increases_with_source_row_count_changes": 1,
+  "largest_increases_with_source_category_changes": 0,
+  "definitions": {
+    "reporting": "At least one nonblank qualifying self-supplied intake value, including a genuine zero.",
+    "pair": "One utility survey ID and County Used. A utility may appear in multiple counties.",
+    "training_cohort": "Pairs with observed intake in every pre-2022 month. Membership does not use post-2021 reporting.",
+    "cohort_total": "The complete-cohort total is missing whenever any expected pair is absent. The observed subtotal is not a balanced series.",
+    "year_comparison": "An accounting decomposition of observed intake by reporting presence, not an estimate of the causal effect of reporting changes.",
+    "limits": "Stable utility IDs and counts do not establish stable source coverage, measurement methods, service areas, or population served. Newly observed does not mean newly opened.",
+    "county_controls": "No counties were dropped and no weather aggregation weights or model specification were selected.",
+    "ranking": "All continuing utility-county pairs ranked by observed annual intake change. Names are taken from the original ZIP. Shares of net observed change may exceed 100% when other pairs decrease.",
+    "source_audit_scope": "The ten largest positive increases are audited. Blank audit columns for other reporters mean not reviewed, not no change.",
+    "source_categories": "Listed water type, source county, source basin, aquifer, and surface-water source, with case and spacing normalized. Not a count of individual wells. Different labels may refer to the same physical source.",
+    "source_interpretation": "A newly observed category may reflect real supply changes or reporting/label changes. Unchanged categories do not establish stable measurement methods, estimation, service areas, or source completeness."
+  }
+}

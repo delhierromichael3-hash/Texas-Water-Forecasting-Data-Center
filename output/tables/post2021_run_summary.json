@@ -1,0 +1,144 @@
+{
+  "training": [
+    "2010-01",
+    "2021-12"
+  ],
+  "comparison": [
+    "2022-01",
+    "2025-12"
+  ],
+  "forecast_origin": "2021-12",
+  "training_months": 144,
+  "comparison_months": 48,
+  "post2021_intake_used_for_fitting_or_updating": false,
+  "adjusted_models": {
+    "Month dummies + AR1": {
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "month_dummies": true,
+      "constant": true,
+      "arma_df": 1,
+      "color": "#26547C",
+      "line_style": "-"
+    },
+    "AR1 + seasonal AR1": {
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "month_dummies": false,
+      "constant": true,
+      "arma_df": 2,
+      "color": "#42745F",
+      "line_style": ":"
+    },
+    "Adjusted SARIMA": {
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        12
+      ],
+      "month_dummies": false,
+      "constant": false,
+      "arma_df": 2,
+      "color": "#C46B2C",
+      "line_style": "--"
+    }
+  },
+  "ETS_validation": {
+    "converged": true,
+    "warnings": [],
+    "specification": "ETS(A,A,A), retained from the rough draft; no new order search",
+    "training": [
+      "2010-01",
+      "2019-12"
+    ],
+    "validation": [
+      "2020-01",
+      "2021-12"
+    ],
+    "selection_limitation": "The draft selected AAA using this same validation period; this is not independent confirmation."
+  },
+  "optimizer_attempts": {
+    "Month dummies + AR1": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -372.5419660528119,
+        "warnings": [
+          "'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead",
+          "'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17",
+          "'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17",
+          "'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17",
+          "'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17",
+          "'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17",
+          "'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead",
+          "'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17",
+          "'_UnionGenericAlias' is deprecated and slated for removal in Python 3.17",
+          "'asyncio.iscoroutinefunction' is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead"
+        ]
+      }
+    ],
+    "AR1 + seasonal AR1": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -412.4296558202675,
+        "warnings": []
+      }
+    ],
+    "Adjusted SARIMA": [
+      {
+        "optimizer": "lbfgs",
+        "converged": true,
+        "finite_fit": true,
+        "log_likelihood": -362.1627010143628,
+        "warnings": []
+      }
+    ],
+    "ETS(A,A,A)": {
+      "converged": true,
+      "warnings": []
+    }
+  },
+  "common_discarded_training_residual_months": 12,
+  "interpretation": {
+    "conditional": "Adjusted models receive observed post-2021 weather and population. These are retrospective conditional predictions, not forecasts with controls known in December 2021.",
+    "benchmarks": "ETS(A,A,A) and seasonal naive use only pre-2022 intake; their information set differs from adjusted models. No seasonal-naive prediction interval is estimated.",
+    "scaling": "Control centering uses 2010\u20132021 only. Geographic inclusion and weather aggregation weights remain frozen using initial 2010\u20132019 data from script 03.",
+    "bands": "Pointwise two-sided 95% prediction intervals assume the fitted model and fixed estimated parameters; adjusted bands condition on supplied controls. They exclude parameter/control uncertainty and are not simultaneous 48-month bands.",
+    "exceedances": "Counts of months above the upper band are descriptive. Serial dependence means they are not independent tests or a binomial significance test.",
+    "annual_totals": "Annual gaps sum the twelve monthly actual-minus-predicted values. Monthly interval endpoints are NOT summed into an annual interval.",
+    "trend": "Gap slope is a descriptive linear slope in billion gallons per month per elapsed year. It has no hypothesis-test p-value.",
+    "selection": "No specifications are chosen or ranked using the 2022\u20132025 outcomes. The original adjusted seasonal-difference model is retained as a sensitivity reference; the extra ordinary-MA check is not carried forward.",
+    "causality": "An unexplained intake gap does not establish a data-center effect. Reporting changes, geographic aggregation, omitted variables, and model misspecification remain possible explanations.",
+    "remaining_work": "This file does not perform QLR, a county comparison, utility-exclusion robustness, or a separate detrended-model sensitivity check."
+  },
+  "references": {
+    "ETS_intervals": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.exponential_smoothing.ets.ETSResults.get_prediction.html"
+  }
+}

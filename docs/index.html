@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Michael Del Hierro · ECON 5371">
+
+<title>Texas Water Intake &amp; Data Centers</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-3ce27ccffe4755e4beebf8c67f6da6eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-dark-3ce27ccffe4755e4beebf8c67f6da6eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-3ce27ccffe4755e4beebf8c67f6da6eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="index_files/libs/quarto-dashboard/quarto-dashboard.js"></script>
+<script src="index_files/libs/quarto-dashboard/stickythead.js"></script>
+
+
+
+<script src="index_files/libs/quarto-dashboard/web-components.js" type="module"></script>
+<script src="index_files/libs/quarto-dashboard/components.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script src="plotly.min.js"></script>
+
+
+</head>
+
+<body class="quarto-dashboard dashboard-fill fullcontent quarto-light">
+
+<header id="quarto-dashboard-header">
+<nav class="navbar navbar-expand-md slim" data-bs-theme="dark">
+  <div class="navbar-container container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-collapse" aria-controls="dashboard-collapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>    
+
+
+    <div class="navbar-brand-container">
+
+
+      <div class="navbar-title">
+        <div class="navbar-title-text"><a href="#">Texas Water Intake &amp; Data Centers</a></div>
+        
+        <div class="navbar-author">Michael Del Hierro · ECON 5371</div>
+      </div>
+    </div>
+<div id="dashboard-collapse" class="navbar-collapse collapse"><ul class="navbar-nav navbar-nav-scroll me-auto" role="tablist"><li class="nav-item" role="presentation"><a id="tab-overview" class="nav-link active" data-bs-toggle="tab" role="tab" data-bs-target="#overview" data-scrolling="false" href="#overview" aria-controls="overview" aria-selected="true"><span class="nav-link-text">Overview</span></a></li><li class="nav-item" role="presentation"><a id="tab-forecasts" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#forecasts" data-scrolling="false" href="#forecasts" aria-controls="forecasts" aria-selected="false"><span class="nav-link-text">Forecasts</span></a></li><li class="nav-item" role="presentation"><a id="tab-results" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#results" data-scrolling="false" href="#results" aria-controls="results" aria-selected="false"><span class="nav-link-text">Results</span></a></li><li class="nav-item" role="presentation"><a id="tab-study-sources" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#study-sources" data-scrolling="false" href="#study-sources" aria-controls="study-sources" aria-selected="false"><span class="nav-link-text">Study &amp; Sources</span></a></li></ul><div class="quarto-dashboard-links"><a class="quarto-dashboard-link" href="https://github.com/delhierromichael3-hash/Texas-Water-Forecasting-Data-Center" aria-label="GitHub repository"><i class="bi bi-github"></i></a><a class="quarto-dashboard-link" href="paper.pdf" aria-label="Read the paper"><i class="bi bi-file-earmark-pdf"></i></a></div></div></div>
+</nav>
+</header>
+<div class="page-layout-custom quarto-dashboard-content bslib-gap-spacing html-fill-container bslib-page-fill quarto-dashboard-pages">  
+
+<div class="bslib-grid-item html-fill-item tab-content bslib-grid" data-layout="fill" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div id="overview" class="dashboard-page tab-pane show active html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-overview">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 18fr) minmax(3em, 58fr) minmax(3em, 24fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-primary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-calendar3"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+Monthly observations
+</p>
+<p class="value-box-value">
+192
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-primary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-calendar-range"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+Sample period
+</p>
+<p class="value-box-value">
+2010–2025
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-primary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-graph-down"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+Lowest validation RMSE · billion gal/month
+</p>
+<p class="value-box-value">
+2.479
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 70fr) minmax(3em, 30fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Monthly self-supplied water intake" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Monthly self-supplied water intake
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="5">
+<div style="height:100%; width:100%;" class="html-fill-item html-fill-container">                            <div id="f10e8704-995e-4562-96f7-fe7f4ebd7323" class="plotly-graph-div html-fill-item html-fill-container" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("f10e8704-995e-4562-96f7-fe7f4ebd7323")) {                    Plotly.newPlot(                        "f10e8704-995e-4562-96f7-fe7f4ebd7323",                        [{"hovertemplate":"%{y:.2f} billion gallons\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#165A96","width":2},"mode":"lines","name":"Actual intake","x":["2010-01-01T00:00:00.000000","2010-02-01T00:00:00.000000","2010-03-01T00:00:00.000000","2010-04-01T00:00:00.000000","2010-05-01T00:00:00.000000","2010-06-01T00:00:00.000000","2010-07-01T00:00:00.000000","2010-08-01T00:00:00.000000","2010-09-01T00:00:00.000000","2010-10-01T00:00:00.000000","2010-11-01T00:00:00.000000","2010-12-01T00:00:00.000000","2011-01-01T00:00:00.000000","2011-02-01T00:00:00.000000","2011-03-01T00:00:00.000000","2011-04-01T00:00:00.000000","2011-05-01T00:00:00.000000","2011-06-01T00:00:00.000000","2011-07-01T00:00:00.000000","2011-08-01T00:00:00.000000","2011-09-01T00:00:00.000000","2011-10-01T00:00:00.000000","2011-11-01T00:00:00.000000","2011-12-01T00:00:00.000000","2012-01-01T00:00:00.000000","2012-02-01T00:00:00.000000","2012-03-01T00:00:00.000000","2012-04-01T00:00:00.000000","2012-05-01T00:00:00.000000","2012-06-01T00:00:00.000000","2012-07-01T00:00:00.000000","2012-08-01T00:00:00.000000","2012-09-01T00:00:00.000000","2012-10-01T00:00:00.000000","2012-11-01T00:00:00.000000","2012-12-01T00:00:00.000000","2013-01-01T00:00:00.000000","2013-02-01T00:00:00.000000","2013-03-01T00:00:00.000000","2013-04-01T00:00:00.000000","2013-05-01T00:00:00.000000","2013-06-01T00:00:00.000000","2013-07-01T00:00:00.000000","2013-08-01T00:00:00.000000","2013-09-01T00:00:00.000000","2013-10-01T00:00:00.000000","2013-11-01T00:00:00.000000","2013-12-01T00:00:00.000000","2014-01-01T00:00:00.000000","2014-02-01T00:00:00.000000","2014-03-01T00:00:00.000000","2014-04-01T00:00:00.000000","2014-05-01T00:00:00.000000","2014-06-01T00:00:00.000000","2014-07-01T00:00:00.000000","2014-08-01T00:00:00.000000","2014-09-01T00:00:00.000000","2014-10-01T00:00:00.000000","2014-11-01T00:00:00.000000","2014-12-01T00:00:00.000000","2015-01-01T00:00:00.000000","2015-02-01T00:00:00.000000","2015-03-01T00:00:00.000000","2015-04-01T00:00:00.000000","2015-05-01T00:00:00.000000","2015-06-01T00:00:00.000000","2015-07-01T00:00:00.000000","2015-08-01T00:00:00.000000","2015-09-01T00:00:00.000000","2015-10-01T00:00:00.000000","2015-11-01T00:00:00.000000","2015-12-01T00:00:00.000000","2016-01-01T00:00:00.000000","2016-02-01T00:00:00.000000","2016-03-01T00:00:00.000000","2016-04-01T00:00:00.000000","2016-05-01T00:00:00.000000","2016-06-01T00:00:00.000000","2016-07-01T00:00:00.000000","2016-08-01T00:00:00.000000","2016-09-01T00:00:00.000000","2016-10-01T00:00:00.000000","2016-11-01T00:00:00.000000","2016-12-01T00:00:00.000000","2017-01-01T00:00:00.000000","2017-02-01T00:00:00.000000","2017-03-01T00:00:00.000000","2017-04-01T00:00:00.000000","2017-05-01T00:00:00.000000","2017-06-01T00:00:00.000000","2017-07-01T00:00:00.000000","2017-08-01T00:00:00.000000","2017-09-01T00:00:00.000000","2017-10-01T00:00:00.000000","2017-11-01T00:00:00.000000","2017-12-01T00:00:00.000000","2018-01-01T00:00:00.000000","2018-02-01T00:00:00.000000","2018-03-01T00:00:00.000000","2018-04-01T00:00:00.000000","2018-05-01T00:00:00.000000","2018-06-01T00:00:00.000000","2018-07-01T00:00:00.000000","2018-08-01T00:00:00.000000","2018-09-01T00:00:00.000000","2018-10-01T00:00:00.000000","2018-11-01T00:00:00.000000","2018-12-01T00:00:00.000000","2019-01-01T00:00:00.000000","2019-02-01T00:00:00.000000","2019-03-01T00:00:00.000000","2019-04-01T00:00:00.000000","2019-05-01T00:00:00.000000","2019-06-01T00:00:00.000000","2019-07-01T00:00:00.000000","2019-08-01T00:00:00.000000","2019-09-01T00:00:00.000000","2019-10-01T00:00:00.000000","2019-11-01T00:00:00.000000","2019-12-01T00:00:00.000000","2020-01-01T00:00:00.000000","2020-02-01T00:00:00.000000","2020-03-01T00:00:00.000000","2020-04-01T00:00:00.000000","2020-05-01T00:00:00.000000","2020-06-01T00:00:00.000000","2020-07-01T00:00:00.000000","2020-08-01T00:00:00.000000","2020-09-01T00:00:00.000000","2020-10-01T00:00:00.000000","2020-11-01T00:00:00.000000","2020-12-01T00:00:00.000000","2021-01-01T00:00:00.000000","2021-02-01T00:00:00.000000","2021-03-01T00:00:00.000000","2021-04-01T00:00:00.000000","2021-05-01T00:00:00.000000","2021-06-01T00:00:00.000000","2021-07-01T00:00:00.000000","2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"7KTk849oSECZ2FtO8oFEQOh2CzHSMkdAakPSYoGfSUAndi1UENJOQNv5LSM9ZlBAMGtQnnP\u002fTkBg9kgJVQhSQDjsdY1BfE1AEQm2fKoYT0DTD9Y+HvJJQOt92\u002frGnk9AXeIZS1ASSkC\u002f\u002fHsUofJIQHWFygEzRE1Aa2VaTEDCTUAL1U5GNahPQIm6SetTu1FAPrib3YNhVEAB07gjO3xVQLV+0geNNVNALL1hm0ebUEAjJGhS3jlNQKveUctlyU5AL1ItxJgwSkBXdJB8ysZHQINCiwy1QkpAeOGA9qDPTECDmP0ahsFQQGByATqc2FBAWd\u002fh8o\u002f3UECxgem+YHhRQII45KYzNVBAE7Al\u002feC7T0A0NbAliaJLQF8+LrF\u002fn0tAp6R3v4SjSECjmGNJ3g1GQBXP8p9iYEpA9vIf+Db0SUBRjGZELelMQA3dSoEVDE9AjEaAywo3UUD2FZyoAotSQK+EpAX+5FBA9zpY6AvITkAtDOIaV1VKQKO\u002fI2xwSEtAkpiOo7MoSUDPwvkvq\u002fBGQBUgFNi\u002f7EhA\u002fL5hnci5SkCp\u002fDiIAG5NQD3bJLjxIU1A9ArebIDHTkBiNSGjvz1QQO19Eu4Bj05A18mkfARNTkAplu693ltJQDqDXjZ8A0lAW5Ws2TbdR0CWx4tmFPVFQGLkQYc0z0dAgSYOFW0SSUAjIasKthFKQLEoGttTvkxAtW9lvkBrU0B3f6hzJmxVQFBGDnEJC1JA339ZET1xUED5usBwZCZKQBN3NpBgl0pAQpSSkpyhSUBKqVM3OrdIQIE8b+4lIktAbkPM8uOdS0DJUI8ZGnxMQOEbLmWlaU5AsvLB7tgPU0Brf2d7NMNRQGzAlD\u002fnuE9A0F\u002fHA3rFT0BMF\u002fVYWelKQGZsQyBStlJA4DTBkz1wSUCQa+CafVVHQN9GZevi3EpAM1WL45tYTEDpGCBp4dBPQONjElas2E9AyyXPoX5EUkB8vAcdESBRQKx\u002f1WZDjFBAVQnNsBwBUEDbO0U8if5LQOrTq3qZbkpAtLFMnnbOSkCVAWrhpzxIQB\u002f+kjvJTExAwxjVRfF5TUBAigLJkN1QQKzYiPUA1FFABmyNXEXJUkBtpuLJpRpTQJeCy+mGb05AtHUulGUeTEBhvUe5GAZJQIxX6YaXMUlAFL1eKo5oSUB7A4xh4FZHQAe2LluJR0pADg9XikGrS0CjOqtykudNQIWS6reGok9A7hIUwCZrUkAL8gTZ6r5TQO8TuUDfIlJAoUHBx2tVUEBnpYiNa5NLQFUAPSG8o0pAg0aNYukaSUDiumRHo3RHQOkbYektIEpAp2XttMouS0CvyZS7gfVOQLGCY7+c2VBAc3w4cWfLUUBysCoHAtdRQDzMuib0+05AJ8MmbxbsTkDImMUIBDlNQGKwUqko4UtAfaB6QxjNSUBIf\u002fAgxFVIQDkCTnXcAEtAylLK7934TEDwB0PqZCZOQJcNtAACDFBAllh3\u002fl3jUEDrK14YqBxSQPhoYpujlVBAZXGzA6QPUUAGfrftueVLQHLLP+FJz0tADZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"fillcolor":"#FF8200","line":{"width":0},"opacity":0.07,"type":"rect","x0":"2022-01-01","x1":"2025-12-01T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"#AA6025","dash":"dot","width":1},"type":"line","x0":"2022-01-01","x1":"2022-01-01","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"annotations":[{"font":{"size":11},"showarrow":false,"text":"Comparison begins","x":"2022-01-01","xanchor":"left","y":1.02,"yref":"paper"}],"showlegend":false,"xaxis":{"rangeslider":{"visible":true,"thickness":0.08},"title":{},"showgrid":false},"margin":{"l":58,"r":20,"t":28,"b":45},"font":{"family":"Segoe UI, Arial, sans-serif","size":12,"color":"#243849"},"legend":{"orientation":"h","y":1.1,"x":0},"autosize":true,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"white","hovermode":"x unified","yaxis":{"title":{"text":"Billion gallons \u002f month"},"gridcolor":"#E8EDF2","zerolinecolor":"#BEC8D1"}},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div><div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Data-center certifications" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Data-center certifications
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="6">
+<div style="height:100%; width:100%;" class="html-fill-item html-fill-container">                            <div id="90f085e9-6944-4bc4-aa45-f912eaf518fb" class="plotly-graph-div html-fill-item html-fill-container" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("90f085e9-6944-4bc4-aa45-f912eaf518fb")) {                    Plotly.newPlot(                        "90f085e9-6944-4bc4-aa45-f912eaf518fb",                        [{"hovertemplate":"%{x}: %{y} sites\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#D77720"},"name":"New certifications","x":{"dtype":"i2","bdata":"2gfbB9wH3QfeB98H4AfhB+IH4wfkB+UH5gfnB+gH6Qc="},"y":{"dtype":"i1","bdata":"AAAAAgEDAQEBAAIGFAcWMQ=="},"type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"showlegend":false,"xaxis":{"dtick":4,"title":{},"showgrid":false},"margin":{"l":58,"r":20,"t":20,"b":45},"font":{"family":"Segoe UI, Arial, sans-serif","size":12,"color":"#243849"},"legend":{"orientation":"h","y":1.1,"x":0},"autosize":true,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"white","hovermode":"x unified","yaxis":{"title":{"text":"Newly certified sites"},"gridcolor":"#E8EDF2","zerolinecolor":"#BEC8D1"}},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-title="What the comparison shows" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+What the comparison shows
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<p>All seven models produce annual point predictions below actual intake in 2022–2025. Most months nevertheless remain inside each model’s 95% prediction interval, and cumulative-gap evidence varies by model. Use <strong>Forecasts</strong> to compare individual paths and <strong>Results</strong> for accuracy and uncertainty tests.</p>
+<p>The sample contains 33 counties selected from data-center certification records; 31 contribute qualifying self-supplied intake. Purchased water and reuse are excluded. Certifications record exemption eligibility, rather than facility opening dates.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+</div>
+<div id="forecasts" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-forecasts">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 74fr) minmax(3em, 26fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Actual intake, predictions and monthly uncertainty · 2022–2025" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Actual intake, predictions and monthly uncertainty · 2022–2025
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="7">
+<div style="height:100%; width:100%;" class="html-fill-item html-fill-container">                            <div id="2e277ec8-f41a-4c45-b20d-77b9b411c25f" class="plotly-graph-div html-fill-item html-fill-container" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("2e277ec8-f41a-4c45-b20d-77b9b411c25f")) {                    Plotly.newPlot(                        "2e277ec8-f41a-4c45-b20d-77b9b411c25f",                        [{"hoverinfo":"skip","line":{"width":0},"showlegend":false,"visible":true,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"QocQ48u7RUDqjIB1ITFDQHlWFNnKoUZAhMIiHi2aSEDZ78ZsIhlMQNtWKJrPzE1AMM+PmwCjUEDeSzOo4ltQQMBGG77rh05A6sFEFIlNTEAgPRCeAbpGQEtofgL1D0lAsU8Bax5ZRkDkO8qiswpEQDXuCfKCPkdAweki54b5R0BlFhot8IRLQDYj\u002fUENdk1AdQdX0ViRUEAHDkR+e5hRQN00hIjvtE5ALLHs+G4oS0CSEOlNcvFHQOogZwqyGklAnwLUoHPPREBBYkracZJEQAFaf2fk1kZAq8jIl0fTR0BVlyNSi6dKQOOxTCtWF01ApzuNzyQxT0Do1bAzp2JRQFtJGgpHWk5AH4eZg9HYTUA6Q884nw1IQJRG\u002fR73OElAcQ7HMj9pRUAlr5ASXTJEQOacxh9YkkdA24DudtRjSEBThKiD0ldLQD\u002fbQU7iskxA5h3ia5oQUEDsxSpT5QRRQMGToRcXj05At2inDcgVTUCFLdYqhRtIQNZtLtyZCUpA"},"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(22,90,150,0.17)","hoverinfo":"skip","line":{"width":0},"name":"Pointwise 95% prediction interval","visible":true,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"UP59YJoHTEBYliN1G1JKQIGVMVSF+k1AhITwTioBUEA04WnhzsJRQKDUjXJBnVJAFKnhOAZaVEBC61Kr9BJUQBixKmEL+1JARWyiCNvdUUCgGGkpLyhOQIDQ\u002fVoRP1BA6XzQKUzHTUDMo8pk4XhLQPXL8LSwrE5AA8VKqrRnT0C8Iir4jnlRQLE+noIdclJAG2\u002f3sm9IVEBJquRfkk9VQIbF4qWOEVNA3AcXXk5LUUB8cSoRoF9PQD9B1OZvRFBAY2QVZKE9TEARxIudnwBMQNW7wCoSRU5AgSoKW3VBT0CWfLKK3ApRQNwJR\u002ffBQlJAvk5nSalPU0DShlEVvhlVQJjVrWY65FJAenRto3+jUkAQpRD8zHtPQDVUH3GSU1BAR3AI9mzXTED7ENLViqBLQLz+B+OFAE9AseIvOgLST0AU83QjAGNRQIqewQiIEFJA0s6CTbHHU0DWdss0\u002fLtUQMx6cW2i\u002flJARmV06PpBUkBbjxfusolPQNbnt8\u002fju1BA"},"type":"scatter"},{"hovertemplate":"Prediction: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#165A96","width":2.5},"name":"Prediction","visible":true,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"yULHIbPhSEChEVJ1nsFGQP31ohYoTkpAxuUB3kBOTEAhWc0XYM9PQAcA0Z\u002fUwVBAIrw4aoN+UkCQG8OpazdSQDwqHKCAH1FAnWZiyU8CUEDgqrxjGHFKQKUEPdwLx0xATeZoSjUQSkDYb8qDysFHQBVdfdOZ9UpAYte2yJ2wS0DuLbcOBzxPQCZozhGSllBASDsnQuRsUkAoXBTvBnRTQPpvEjUDNlFAcmCN2oXfTkAHwYkviahLQLTRB+zI0UxAgbN0goqGSEApE+u7iElIQOsKIEn7jUpAlnlpeV6KS0BASMQzol5OQGexdoY2Z1BASfaW2B10UUBdLoGkMj5TQCN93fWuCFFABRydMvTHUEAl9G8atsRLQH\u002f3nQAO8ExAXL9nFFYgSUAQYDH0c+lHQNFNZwFvSUtAxjGPWOsaTEA+NUll6Q5PQBVG8Zf8NFBAXHay3CXsUUBhHvvDcOBSQFYiofwWI1FA0Qykd29mUEBw3nYMnNJLQMEez72wwE1A"},"type":"scatter"},{"hovertemplate":"Actual: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#242D35","width":2.5},"name":"Actual intake","visible":true,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"},{"hovertemplate":"Above 95% band: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B3463C","size":7},"mode":"markers","name":"Above upper bound","visible":true,"x":["2022-01-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTEBhmd+yKLFSQEUnXZCzb1VABnGDeYbzTkCOu0O1IeJSQC0sx0p9w1RAp7OnpVh2VkBqZLASLqhTQKlYymyvV1FAVB68+uFbTUCY6gRfkWFOQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQDewIpHg3E1A5SlpzWjtT0DvOdbjw3xRQDVVG4++OFRAhjOm\u002fQIpUUA="},"type":"scatter"},{"hoverinfo":"skip","line":{"width":0},"showlegend":false,"visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"92iWjNZERED3kz7lQh5EQO8gozwif0ZAsml2DPgaSkBA+w4pwqRMQERJDuF5Rk5ASGAW36nnT0Aq\u002f35fk+VNQBjlrwRKIE1AxuIHzssUS0AFFCvvsgBGQCEgdnczG0VAwdidR\u002fM6RUBe+cw+G7JFQNqGNGXuqkdA4mzCFjdLSEAYWnqCM7BKQApeHE76Xk1A9cK3Q+8PT0DQoaPyLyVQQDlHF\u002fZKrE1ACHgNS037SEDOMUoxPBxHQFKGZ6g0TkVAOTwHtq9kQkA\u002f9Q7T4OtGQLZabiync0dAEtokatDASECEIETyWTRKQKfkUk1AGk1AmjO1d7hRTEDg0wr0fARPQN45xVL+f0xAmCxWGzwdTEAcvwwDpRhIQKtKGV3K+0VANF7unqvqQkAVu\u002fXRb7lFQI3ixfcFqkhAtPWERO94SUCrEk45uoBKQKaZyNz6dkxA8NTHQnVCTUCEUecydstNQF2aLxtRvExAKL+mqZH4SkA4vBhF30RIQN7z7wEso0ZA"},"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(51,129,106,0.17)","hoverinfo":"skip","line":{"width":0},"name":"Pointwise 95% prediction interval","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"oTDSkWyBTEBR6H1++CJNQA1spXSZqU9AnRC5R2+mUUAa8XowEexSQNQaXpUSvVNAkg27CrKNVECrMsFGqIxTQPwh3uQDKlNAm+mN2EQkUkAHgDfYcDRPQMlysmHxTk5AlfwKHvQaT0ACBfWg+rJPQDi0aPsk2VBAHfZaH+4pUUBq3pEWjVxSQNXUgf\u002f2s1NALMHFxXKMVEBCoXRYqylVQIEK9+2g2lNAmxMNGyKCUUBCC7COmZJQQPwlspQrV09AuWAVk3CMTEBoc+rb2oxQQG1GqIFY0VBAiWnj1At4UUAGS7Sz1jFSQKHh8RfLpFNAQQDqaodAU0AyOl216ZlUQIOdK2eqV1NAhmTwS0kmU0C6ZOS\u002f\u002fSNRQHaU72yQFVBAFi2YTcYfTUBLrYSer+9PQFYN7ANAcFFAqh4CdbrXUUA+5jIWoVtSQBMfjaLBVlNAzBk04X68U0AYA5Vb\u002fwBUQFYXL9BseVNAoByCF42XUkCvxD\u002flsz1RQNBNrEPabFBA"},"type":"scatter"},{"hovertemplate":"Prediction: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#33816A","width":2.5},"name":"Prediction","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"zEw0jyFjSEAkPt6xnaBIQH5GpNhdFEtAdkX0TeuzTkBdN4EiOZ9QQLuf8sIncFFA2x4jfcNAUkAgWUD7uD9RQEQKm3MU3VBA\u002ftqRv6quT0AGSrHjkZpKQHVJlGwStUlAq2rUsvMqSkAw\u002f+DvirJKQKX3Ai6crkxAjiy8qolPTUB2C8\u002fXprRPQO0BSBO6MVFAU9HQMzUKUkCJIYylbadSQA9XgTRjWFFAn8+TwMj\u002fTUApJFWntyBMQCfWjB6wUkpAeU6OJJB4R0AI7nFFywJMQMhz3xcsi0xAktb1CXTYTUBIW9asA0xPQPqpTZ\u002f1GFFAB01i07G0UEARUrEXFA5SQDkdR8jUy1BAab3NrHOaUEBIxGpBUDBNQMw5fJt1E0tApUVD9jgFSEAwND24j9RKQJz+zv9CxU1AhJlEFzKUTkCU79ky\u002fptPQPO1eIgfyVBAIgJMwdwuUUDtVYQ6XXNRQEJy467K61BAGr4q9uoJUEDLIsyHI2BNQL9HpERwvktA"},"type":"scatter"},{"hovertemplate":"Actual: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#242D35","width":2.5},"name":"Actual intake","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"},{"hovertemplate":"Above 95% band: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B3463C","size":7},"mode":"markers","name":"Above upper bound","visible":false,"x":["2022-01-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-10-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-10-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTEBFJ12Qs29VQK3bLqFz9lNALSzHSn3DVECns6elWHZWQFQevPrhW01Av1C4BejLU0A3sCKR4NxNQDVVG4++OFRA"},"type":"scatter"},{"hoverinfo":"skip","line":{"width":0},"showlegend":false,"visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"S39pZbd0RUAxF9FnveFCQFMW+oxSUEZAsGXZiwtISECi2gxSpsZLQDqmrp4wek1A0cfx7Ll5UEAFZN7xjDJQQGP4rBdmNU5AlUEHtCX7S0Asx\u002fgyyWdGQCNFGThCvkhAVWNU3k4HRkDtn19vcLhDQGISF3su7EZAE12+4wOnR0AwdcOUQTJLQAAPRINRI01Af0OkUAhoUECXnZ6eK29RQKajIKRpYk5AVB4Yl\u002f7VSkAIBw1ZOp9HQMtw1a\u002f4yEhA5uyEk4Z9RECwRThlOUBEQB0KPz2OhEZAkYLnUcyAR0Az0Ger31RKQIVCtfaZxExABV8xnnDeTkBsf2nQUjlRQO1YCNq1B05APyMqu3uGTUBwnKP4dLtHQBMpGFxF50hAKuXMb1MXRUCgw1pGF+BDQKkMBkwLQEdAF9trVF4RSEDyOntSJgVLQBBnXaEgYExA+iqhV4bOT0Dv8W+bjNtQQJy\u002fp9eHPE5AfZgVpmvDTED96Ok8XclHQN6wx\u002fLpt0lA"},"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(215,119,32,0.17)","hoverinfo":"skip","line":{"width":0},"name":"Pointwise 95% prediction interval","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"+UGA86ZOTEB3l59E5KFKQE2mS6CmTE5AzwR3BIEqUEB98RAVI+xRQFMv3P+PxlJAIV0ZmWCDVEBtc63vPzxUQDBI30JmJFNAvDyVmjoHUkDSIzdnwHpOQIYS3vH+Z1BAMRsYWBkZTkAlMf1testLQGhH7HGS\u002f05AId0IL4G6T0C2jRf84qJRQDTwj+Brm1JAL55ycMtxVECfjpDU7XhVQI2wCofzOlNAi5thfbF0UUAYS0DZRbJPQK0j6z9kbVBA7gIwgFaPTEDWefUKRVNMQJ8zqsnyl05AiSe+5UmUT0B7LdYgMjRRQJmMpjAQbFJAaqVohPt4U0Au+p4bFUNVQPepMLeZDVNALxGYJPDMUkCG0jCjgM5PQCZRPKuKfFBAbMX3hCMpTUAMvRUUI\u002fNLQH9iSgBwU09A6K4ICG4SUEA33kWIVYxRQPAx4JnTOVJAWQIGdQbxU0A94Ir6TuVUQOLf5ckCKFNAaIvzLWhrUkAFVEQPadxPQAC6fQrd5FBA"},"type":"scatter"},{"hovertemplate":"Prediction: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#D77720","width":2.5},"name":"Prediction","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"ouB0LK\u002fhSEBUVzjW0MFGQFDeopZ8TkpAp7djyoZOTEDOXhc+ds9PQDjBmSfUwVBAeZIFQ41+UkC568VwZjdSQDHiWqeMH1FAw25MumYCUEB\u002f9RfNRHFKQBi16g0gx0xAQz82GzQQSkCJaK5u9cFHQOWsgXbg9UpAGp1jicKwS0BOSHnGAzxPQNr7GFGKllBA13CL4OlsUkAblpe5DHRTQDCBjSwUNlFAtartyLDfTkAQqSYZwKhLQBLc1Zfg0UxA6nfaiW6GSEDD3xY4v0lIQN6edINAjkpADdXSG4uKS0CUFYr2oV5OQO6WAJYuZ1BAdqrA6Rl0UUDNPAT2Mz5TQDdrGlK6CFFAZ5EWARfIUEB7N+rN+sRLQK9lSFkt8ExAS1ViejsgSUBWQDgtnelHQJQ3KKa9SUtAdJw+Mh0bTECwe4Ox6A5PQLxyR\u002fXxNFBA60tr0CTsUUAWaf3KbeBSQNjf3FojI1FA0yt\u002fAI9mUECBHhcm49JLQG+S4QPSwE1A"},"type":"scatter"},{"hovertemplate":"Actual: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#242D35","width":2.5},"name":"Actual intake","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"},{"hovertemplate":"Above 95% band: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B3463C","size":7},"mode":"markers","name":"Above upper bound","visible":false,"x":["2022-01-01T00:00:00.000000","2022-07-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTEBFJ12Qs29VQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAVB68+uFbTUC\u002fULgF6MtTQKMEdJQgEFBAN7AikeDcTUA1VRuPvjhUQIYzpv0CKVFA"},"type":"scatter"},{"hoverinfo":"skip","line":{"width":0},"showlegend":false,"visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"HKeWkcsFRkDTAHhNbAxDQCNDdHRAEkZAPA2hmkq0R0BbVqLugvZKQJsDm0cebExAAtGPt2KqT0Ce2cuO67pOQH7wrPEdkExARnAFmpMUSkBoxv+P6DtEQFoW24pQgkZAeFtSAHlsQ0DWD4XRX+lAQAThwzYf+ENAN1C147OAREAB5QTxB\u002fVHQEeeO991xUlAIDI7dsFPTUBUgN1cHEhPQPyNp91ZoUpAqvg+MKfBRkC8qLeK2JBDQGacJypelURAXNCmsEKXP0AjbjFBHQY\u002fQMqbRxQMmEFANCbfpJRpQkBLHlooQRtFQB6U+TMLhEdA+u2PuwBgSUB6rUTYOQxNQGJq2ldmgEhAKpFj3F\u002fxR0AaeRJvRepBQOXkNRua+0JAhT+zASnJPkDgg3rHwyg8QOzfleDMWEFAmH6pOAgCQkCJPh6wieBEQIxz6nI1GkZAlAC3u0lvSUC2espys0pLQOSQta57x0dA7fsA7YcsRkCGqkKt8AtBQEClh54J\u002fEJA"},"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(134,86,165,0.17)","hoverinfo":"skip","line":{"width":0},"name":"Pointwise 95% prediction interval","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"IhEXUK6tTEBfdBHI7TZKQMMuoCSztk1ADxi8fYnLT0BLegwDRb1RQE5VLdniq1JAh3RLZ5d8VEDXqKE3dTRUQDnPN\u002fzmTFNASxWCBGg7UkDlL+mS2vNOQP\u002fqwrSxxlBA+NqF0FbITkBWp8U815NMQCjV7PAv709AVFzGkkFhUECLwNwN7j9SQIvDwmbZS1NANhnwrPIzVUBAXmiHXlJWQIjnRUaRIFRApaiiLqtRUkDeSQQkn9lQQKz+Pkite1FAknzN8CdsTkAG\u002f\u002fDMFmFOQOXO\u002fDpPWVBA5AVxp+LfUECwMkNiF1ZSQIMxTR9vp1NAw2coafWxVEAFagyNOqRWQL8V6mkaelRAmZ\u002fehgVOVEA5+nPijmVRQLA7UUX7CFJAHq1UFetXUEAsWxeN55NPQBTFx2r\u002fhVFAd6id8yn0UUA+IvevsHxTQIK3QgGIMlRAZo1aMdH1VUBJSDXEBPxWQMSgQzqpUlVAiHegLjOdVECRMkumsCRSQAx2ZyhNNFNA"},"type":"scatter"},{"hovertemplate":"Prediction: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#8656A5","width":2.5},"name":"Prediction","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"INzW8LxZSUCZusQKraFGQPM4isx55ElApZIuDOq\u002fS0B5pV16hjhPQI5rff74cFBAhK6JYeQoUkDTyoN\u002f9chRQLwjh\u002fp6ylBAbs2E0bFFT0Ane3SR4ZdJQCx2MPrZB0xAOBts6GcaSUCWWyWHm75GQBZb2JOn80lAbwShhJuhSkALM18GcjpOQFdJMCtKF1BAI9kGtOntUUA1j+taNvtSQEPXjBqfuFBA+iTCxn6yTUA8HmBpC6JKQN\u002fMUl1cxktAYHKQpOQbR0AM28S2EvJGQMqcIEVVJUlA\u002fpjg+awUSkDVQXD2t+NMQJL7Sbl0aU9AYC944\u002fqwUEBhYJe8K5VSQHil68omXVBAFzSIulojUEDGNv2ZsVpKQCIu7FLIhktAAH3BVTUKSECOTmq4JNRGQAq1EttlMkpAxGfyDy71SkCDQQaI9exNQEjxt7qiP09A2AabB7tWUUDSQs0+r1BSQJs0z4gzm1BAf\u002fUgJXezT0DUh+z8qKpKQKxIq\u002fdRskxA"},"type":"scatter"},{"hovertemplate":"Actual: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#242D35","width":2.5},"name":"Actual intake","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"},{"hovertemplate":"Above 95% band: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B3463C","size":7},"mode":"markers","name":"Above upper bound","visible":false,"x":["2022-03-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2023-08-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"Jcq4i+vFTUBhmd+yKLFSQEUnXZCzb1VAp7OnpVh2VkA="},"type":"scatter"},{"hoverinfo":"skip","line":{"width":0},"showlegend":false,"visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"YwLmW0b0RUCE5DNYeHVDQKVV3PeZEkZATkDt8a4GR0AogmTDBY1JQOOonOk4+UpAZeRDMD0tTkCdYOdfAl1PQM+IYkIq\u002fEpAzr60TbhTSUBe\u002fI5S\u002fIxEQLvYbpdbkEVAqSdPMbmGQkD08tWI2DlAQHU+5XjPAENAwpHwV78YREBsZlIaWL5GQBgVhHMoRkhAMnBKQtWSS0CO70KK0dhMQF57qYcjjEhAeb44Rh32RkA0BAc1TUBCQL7g\u002fEhLU0NAUFgj7yRYQEBM\u002f4f3fDE8QMyZN45L7EBA1S3K+wUQQkBRE2egssBEQEywjCjyUkZAbM1hAXmpSUA2y5O6x\u002fhKQJYGeW3wtEZA9tYxl08nRUAWZ0DjfHlAQAT75HoYlEFAIviGAW9APUBwuigTiM84QE9ZLQHwgz5AVUeTiRJsQEB7\u002feZM3SJDQG0vKFH9ukRAZ+Ko+CoXSEAo+91u6mtJQA7ZdRlRLUVATRYZe76kQ0DT5gQLmvc9QO4BZ28fG0BA"},"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(116,128,139,0.17)","hoverinfo":"skip","line":{"width":0},"name":"Pointwise 95% prediction interval","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"nfbqzHOMTUB8zf+qOORLQKsPv\u002fJ7RE9A35o6FWB2UEBp10TTqA1SQCw\u002fyYXzElNApsjWgQH4VEAqQCE5YtdVQBG9RCxd61NATXYv+9JYU0CbM7\u002fiuDRRQJh9qIeB81FAUAcpVtepUEBU\u002fC0vhnlPQBIyQxP6V1FAyRChvC4aUkDrAzaC1qFTQLanPZtSmVRAY6E7UwxyVkBVl1t+UUZXQG1iCWQ3UFVAHJVVWXe0VEBUTutL54dSQDuYSYngPlNAoA2nUfjtUUB1Foj4JvpQQAojAuMSj1JAZGEcRWJLU0AczJMZgM1UQMB4IZvEv1VAahEYTpGTV0AlSJtALWNYQHW7icunaFZAgSdBC7XIVUCHuzZPJphTQLypvcpQS1RAZBo\u002f48X2UkBQBggMe\u002f9RQEC4OoQTkVNASPOf2DJKVECs9budQclVQNTXO+GVuFZAkKXcLI+JWEDQTt7AclZZQN1w809OWVdAeqa1c9S2VkAB1H0Y1YNUQOvE5CqkNFVA"},"type":"scatter"},{"hovertemplate":"Prediction: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#74808B","width":2.5},"name":"Prediction","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"gHxoFF3ASUAA2ZmB2KxHQKiyTfWKq0pABjsxjrf5S0B9GPe0K9ROQM\u002fJS\u002f3HR1BAbF38DFAHUkA8eIq08cJSQLwAuya5tFBA2uoEkVcBUEDKsQYMN3tLQPbpX1Ovu0xAJJvQ7jPtSUCk9wFcr9lHQEzRtc9h2EpAqlmZaI4mTEAhN1+PAgFPQCHZf2ozXlBAvmwwersdUkCOh74hXdlSQA4Q75Mky1BALPo4\u002fsIXUEBu0G7mDahLQJoIyC2G6ExAyLk4yQoaSkBIFmo2hgZIQPDvHao4BUtATngBQ2VTTEDFVcdp2S1PQHPos9eedFBAEHxk5yY0UkDglvKOyO9SQGAfIwGQ4VBAfgltay4uUEAS79bA5NRLQD4nMAhdFU1AbNigo+FGSkDsNNIQXTNIQJQOhoQPMktA8pZpHTyATEBpdC9EsFpPQMX350QKi1BAYouYVJJKUkAypib8MwZTQLIuV27791BA0Bih2JlEUEC2DT+buwFMQOJFmOIzQk1A"},"type":"scatter"},{"hovertemplate":"Actual: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#242D35","width":2.5},"name":"Actual intake","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"},{"hovertemplate":"Above 95% band: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B3463C","size":7},"mode":"markers","name":"Above upper bound","visible":false,"x":["2022-07-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"RSddkLNvVUA="},"type":"scatter"},{"hoverinfo":"skip","line":{"width":0},"showlegend":false,"visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"syC+sT0HRECTuQY4QWlDQJNyh7TQukRAx3R5TmcsSUAx789IY+BMQBkjv7zaRE1AaV5MPoyLT0Atis3HcPtNQDdXavRlVkxAD7Mia0YkTEDouoxMJ95EQG2eMD\u002fnQ0NAP\u002f5lr1LnQkCwggb2YORCQHxYoWKzkkNAR8Jud3w\u002fRUCh220Oui1JQFff1uXfQEpA3wUzY+HtTECFN9e01a9PQIl1\u002fVYTDEtAxZ4rdd+4SEBQc69hgXhEQNUq111DTkFAqEYlZBbtO0AGZE2PjnRCQP5Wai3xZEFAolqc\u002fTzwQ0AI0NDbr+NGQIpzsK9WLEhAZtthK2UjSEA2nJQ+8\u002fdMQAJVVo1iO0hAIAwEJItDS0Btp47TucxDQL8LrdRNOEBAC9h9qG1DOkCnOBpYJXg\u002fQCrLKj2lPEFAnCXEEhJXQ0A2cog+tQJGQHjX6WcH+0VATlWkMgjqR0Ck7gzH2j9KQN4hlRAJF0dAAM0aZrOoSEDYAvhHHIxCQPlzADNvPT9A"},"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(165,122,52,0.17)","hoverinfo":"skip","line":{"width":0},"name":"Pointwise 95% prediction interval","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"0Zn5th89T0CxMkI9I59OQLHrwrmy8E9A83baqSQxUkAotAWnIgtUQBxO\u002fWBePVRAxOvDIbdgVUCmgYRmqZhUQCvo0vwjxlNAFxYvOBStU0ADGuSoBApQQIsXbETJeU5A1Fhao\u002flgUUANm6rGgF9RQPMF+PyptlFA2Lpehw6NUkCFR95SLYRUQGDJkj7ADVVApNxA\u002fUBkVkB39RImO8VXQHkUJvdZc1VAFyk9BsBJVEBdE3\u002f8kClSQB\u002fvkvpxlFBAvovE0amwUEAX7GGAq+9SQJNlcM\u002fcZ1JAZWeJt4KtU0AYoqMmPCdVQNlzk5CPy1VAxydszhbHVUAviAXYXTFYQJVkZn8V01VAJEC9yilXV0DKjYIiwZtTQPS\u002fESOL0VFAIe9ab73GUUBIB0Jb6xNTQLTe0KM01FNA7IudDmvhVEA5sn+kPDdWQNpkMLllM1ZAxaONHuYqV0Bw8MFoz1VYQA0Kho1mwVZAnt9IuDuKV0CLejcp8HtUQB2W+9E9BVNA"},"type":"scatter"},{"hovertemplate":"Prediction: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A57A34","width":2.5},"name":"Prediction","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"Qt1btC6iSUAidqQ6MgRJQCIvJbfBVUpAVjEXUVjHTkDg1bYlqj1RQNRvrt\u002flb1FAfA11oD6TUkBeozXlMMtRQOMJhHur+FBAzzfgtpvfUEB3dypPGHlKQPxazkHY3khA9FcN+6LUSkBl3K1BsdFKQDGySK4DgEtA\u002fBsWw8wsTUCrmgothY1QQIYcvxgYF1FAyi9t15htUkCdSD8Ak85TQJ9nUtGxfFFAPXxp4BdTUEAFzVat0WVMQIqEfqmTO0lAaN3Nau+rR0AangjI8ilMQBKRJWZVGktAtpRXNqGlTUAOBUYKikxQQM\u002fWNXTd8FBAvYoOsmTsUEAl66e7q1ZTQIvHCGNj+FBAGqNfrnd8UkCB4UkMHoJNQNNFaA2y7UlAJGV62ZhXSEBylUix9PFKQElEZkKHckxAup7\u002fF\u002fSMTkCq9eGhS5xQQEuokrZ0mFBANufvG\u002fWPUUDhMyRm3rpSQH5N6Ip1JlFADyOrtUrvUUD3ezNN\u002fsFNQBuzu56Z1EpA"},"type":"scatter"},{"hovertemplate":"Actual: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#242D35","width":2.5},"name":"Actual intake","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"},{"hovertemplate":"Above 95% band: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B3463C","size":7},"mode":"markers","name":"Above upper bound","visible":false,"x":["2022-07-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"RSddkLNvVUA="},"type":"scatter"},{"hoverinfo":"skip","line":{"width":0},"showlegend":false,"visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"IHiTiZg7Q0DrVglnRMRBQNzZZrtcb0RAbSrjNV5nRkCT31sw5ZRHQNHygEeEhklAz4gHQzw1S0B5L9V20KdNQJOp3XzHmUpAbbp\u002fTciNS0CpVdAzOlRFQBWjWCfKPUVA7Ku4nxiDQEBtFV36iBc+QKgNjNHctkFAOF4ITN6uQ0BeE4FGZdxEQJwmpl0EzkZAmrwsWbx8SEBEY\u002fqMUO9KQF7dApNH4UdAOO6kY0jVSEB0ifVJuptCQODWfT1KhUJAZgMkcE7ZPED8wA8rpuo5QN7GytPWQD9AALRh5GyYQUAmadre88VCQGR8\u002f\u002fWSt0RAYhKG8UpmRkAMuVMl39hIQCYzXCvWykVAAET++9a+RkA8307iSIVAQKgs19XYbkBAhp9YnzFUOUAcXURaiWU2QP5i\u002fwK6uztAIAT497yrP0A2t3R2ZQNBQHTKmY0E9UJAcmAgibyjREAcB+68UBZHQDaB9sJHCERAEJKYk0j8RECYWtLzdIU9QHD14tqUWD1A"},"type":"scatter"},{"fill":"tonexty","fillcolor":"rgba(78,89,101,0.17)","hoverinfo":"skip","line":{"width":0},"name":"Pointwise 95% prediction interval","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"beSw\u002fksvUEClp9faQ+dOQEuVmhcuyVBAlL3Y1C7FUUAmGBVS8ltSQMahp93BVFNAxOxq2x0sVEAawFH1Z2VVQCb9VXhj3lNAlAWn4GNYVEAyU8\u002fTnDtRQOh5k81kMFFAh0qe84uLUUDtOVni4c9QQGX7hwxuJVJAriPGyW4hU0BBfgJHMrhTQOAHldIBsVRA31JY0F2IVUA0Jj\u002fqp8FWQEFjQ22jOlVArmuU1aO0VUBMubzI3JdSQALggMKkjFJApJ9xp8SWUkAJjyyWGttRQIJQW8CmMFNAyniZfacsVEBd09X6asNUQPxcaIY6vFVA+6crhJaTVkBQexKe4MxXQF24FiHcRVZAysBnidy\u002fVkBoDpB8FaNTQB41VHbdl1NAnHik2wt4U0ABaF\u002fKYbxSQHopjvTtEVRAwlHMse4NVUBVrAgvsqRVQPQ1m7qBnVZA84BeuN10V0BIVEXSJ65YQFWRSVUjJ1dAwpmavSOhV0Bg58KwXIRUQBYOh6okeVRA"},"type":"scatter"},{"hovertemplate":"Prediction: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#4E5965","width":2.5},"name":"Prediction","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"faB6QxjNSUBIf\u002fAgxFVIQDkCTnXcAEtAylLK7934TEDwB0PqZCZOQJcNtAACDFBAllh3\u002fl3jUEDrK14YqBxSQPhoYpujlVBAZXGzA6QPUUAGfrftueVLQHLLP+FJz0tAfaB6QxjNSUBIf\u002fAgxFVIQDkCTnXcAEtAylLK7934TEDwB0PqZCZOQJcNtAACDFBAllh3\u002fl3jUEDrK14YqBxSQPhoYpujlVBAZXGzA6QPUUAGfrftueVLQHLLP+FJz0tAfaB6QxjNSUBIf\u002fAgxFVIQDkCTnXcAEtAylLK7934TEDwB0PqZCZOQJcNtAACDFBAllh3\u002fl3jUEDrK14YqBxSQPhoYpujlVBAZXGzA6QPUUAGfrftueVLQHLLP+FJz0tAfaB6QxjNSUBIf\u002fAgxFVIQDkCTnXcAEtAylLK7934TEDwB0PqZCZOQJcNtAACDFBAllh3\u002fl3jUEDrK14YqBxSQPhoYpujlVBAZXGzA6QPUUAGfrftueVLQHLLP+FJz0tA"},"type":"scatter"},{"hovertemplate":"Actual: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#242D35","width":2.5},"name":"Actual intake","visible":false,"x":["2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"DZZ6rqCBTECoz3icjsVJQCXKuIvrxU1AxQSn0bNWT0AuAEb92f9QQGGZ37IosVJARSddkLNvVUCt2y6hc\u002fZTQEeL9CHWUFJAlqwq\u002fqaeUUCZeO7a8ZxNQHaBwDr2KE5ACAuMlGRORkDqAVa75HlKQAZxg3mG805A5nzroiz5TUDbA8sWKxxQQI67Q7Uh4lJALSzHSn3DVECns6elWHZWQGpksBIuqFNAqVjKbK9XUUBJsgxG7DtPQA3ccg\u002f4V05AVB68+uFbTUAm48w6Gc5JQJjqBF+RYU5AtKjJOPiBTkDIG0dJ24VPQIA4LjRuMFFAne0lG3y0UUBhWc59EPlTQDpBQmQW6VJAv1C4BejLU0CjBHSUIBBQQBb29t9xWk9AN7AikeDcTUBlfeSFnf9JQDdE1eJlAE1A5SlpzWjtT0DvOdbjw3xRQFV24O24QlFAxyHg5cn5UkDorL7Wn4xTQCpstXCBKFJANVUbj744VECGM6b9AilRQI3ujRIV809A"},"type":"scatter"},{"hovertemplate":"Above 95% band: %{y:.2f}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#B3463C","size":7},"mode":"markers","name":"Above upper bound","visible":false,"x":["2022-07-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"RSddkLNvVUA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":58,"r":20,"t":110,"b":35},"font":{"family":"Segoe UI, Arial, sans-serif","size":12,"color":"#243849"},"legend":{"orientation":"h","y":1.14,"x":0,"font":{"size":11}},"autosize":true,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"white","hovermode":"x unified","yaxis":{"title":{"text":"Billion gallons \u002f month"},"gridcolor":"#E8EDF2","zerolinecolor":"#BEC8D1"},"xaxis":{"title":{},"showgrid":false},"updatemenus":[{"active":0,"buttons":[{"args":[{"visible":[true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"annotations":[{"x":0,"y":1.01,"xref":"paper","yref":"paper","xanchor":"left","yanchor":"bottom","showarrow":false,"text":"19 of 48 months above the upper bound","font":{"size":12,"color":"#56687B"}}]}],"label":"Month dummies + AR(1)","method":"update"},{"args":[{"visible":[false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"annotations":[{"x":0,"y":1.01,"xref":"paper","yref":"paper","xanchor":"left","yanchor":"bottom","showarrow":false,"text":"9 of 48 months above the upper bound","font":{"size":12,"color":"#56687B"}}]}],"label":"AR(1) + seasonal AR(1)","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"annotations":[{"x":0,"y":1.01,"xref":"paper","yref":"paper","xanchor":"left","yanchor":"bottom","showarrow":false,"text":"12 of 48 months above the upper bound","font":{"size":12,"color":"#56687B"}}]}],"label":"Seasonally differenced SARIMAX","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},{"annotations":[{"x":0,"y":1.01,"xref":"paper","yref":"paper","xanchor":"left","yanchor":"bottom","showarrow":false,"text":"4 of 48 months above the upper bound","font":{"size":12,"color":"#56687B"}}]}],"label":"ETSX(A,A,A), with controls","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false,false,false,false,false,false]},{"annotations":[{"x":0,"y":1.01,"xref":"paper","yref":"paper","xanchor":"left","yanchor":"bottom","showarrow":false,"text":"1 of 48 months above the upper bound","font":{"size":12,"color":"#56687B"}}]}],"label":"ETS(A,A,A), unadjusted","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,false,false,false,false,false]},{"annotations":[{"x":0,"y":1.01,"xref":"paper","yref":"paper","xanchor":"left","yanchor":"bottom","showarrow":false,"text":"1 of 48 months above the upper bound","font":{"size":12,"color":"#56687B"}}]}],"label":"Regression + seasonal-naive errors","method":"update"},{"args":[{"visible":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true]},{"annotations":[{"x":0,"y":1.01,"xref":"paper","yref":"paper","xanchor":"left","yanchor":"bottom","showarrow":false,"text":"1 of 48 months above the upper bound","font":{"size":12,"color":"#56687B"}}]}],"label":"Seasonal naive, unadjusted","method":"update"}],"direction":"down","x":0,"xanchor":"left","y":1.27,"yanchor":"top"}],"annotations":[{"font":{"color":"#56687B","size":12},"showarrow":false,"text":"19 of 48 months above the upper bound","x":0,"xanchor":"left","xref":"paper","y":1.01,"yanchor":"bottom","yref":"paper"}]},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-title="Reading this chart" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Reading this chart
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<p>Choose any of the seven models from the dropdown. The black line shows actual intake, the colored line shows its point prediction, and shading shows its pointwise 95% prediction interval. Red markers identify observations above the upper bound.</p>
+<p>All predictions originate in December 2021, after refitting on 2010–2021. Later intake is not used to update predictions. Controlled models receive observed temperature, precipitation and population. Bands condition on fitted parameters and supplied controls; they exclude parameter-estimation and model-selection uncertainty. Residual-dependence flags remain for ETSX and regression + seasonal-naive errors.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+</div>
+<div id="results" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-results">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 58fr) minmax(3em, 42fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card tabset html-fill-item html-fill-container bslib-card" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header dashboard-card-no-title bslib-navs-card-title">
+
+<ul class="nav nav-tabs card-header-tabs" role="tablist" data-tabsetid="card-tabset-9"><li class="nav-item" role="presentation"><a href="#card-tabset-9-1" role="tab" data-toggle="tab" data-bs-toggle="tab" data-value="Validation accuracy" aria-selected="true" class="nav-link active">Validation accuracy</a></li><li class="nav-item" role="presentation"><a href="#card-tabset-9-2" role="tab" data-toggle="tab" data-bs-toggle="tab" data-value="Forecast uncertainty" aria-selected="false" class="nav-link">Forecast uncertainty</a></li><li class="nav-item" role="presentation"><a href="#card-tabset-9-3" role="tab" data-toggle="tab" data-bs-toggle="tab" data-value="Annual gaps" aria-selected="false" class="nav-link">Annual gaps</a></li><li class="nav-item" role="presentation"><a href="#card-tabset-9-4" role="tab" data-toggle="tab" data-bs-toggle="tab" data-value="Structural-break checks" aria-selected="false" class="nav-link">Structural-break checks</a></li></ul></div>
+
+
+
+
+<div class="tab-content html-fill-item html-fill-container" data-tabset-id="card-tabset-9"><div class="tab-pane active show html-fill-item html-fill-container" role="tabpanel" id="card-tabset-9-1"><div class="card-body html-fill-item html-fill-container" data-title="Validation accuracy">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="8">
+<table class="dataframe results-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">Controls</th>
+<th data-quarto-table-cell-role="th">MAE</th>
+<th data-quarto-table-cell-role="th">RMSE</th>
+<th data-quarto-table-cell-role="th">Mean error</th>
+<th data-quarto-table-cell-role="th">AIC</th>
+<th data-quarto-table-cell-role="th">BIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ETS(A,A,A), unadjusted</td>
+<td>No</td>
+<td>1.856</td>
+<td>2.479</td>
+<td>+0.422</td>
+<td>713.50</td>
+<td>763.67</td>
+</tr>
+<tr class="even">
+<td>AR(1) + seasonal AR(1)</td>
+<td>Yes</td>
+<td>2.087</td>
+<td>2.565</td>
+<td>-0.793</td>
+<td>714.83</td>
+<td>734.34</td>
+</tr>
+<tr class="odd">
+<td>Month dummies + AR(1)</td>
+<td>Yes</td>
+<td>2.228</td>
+<td>2.640</td>
+<td>-0.088</td>
+<td>663.52</td>
+<td>710.91</td>
+</tr>
+<tr class="even">
+<td>Seasonally differenced SARIMAX</td>
+<td>Yes</td>
+<td>2.228</td>
+<td>2.640</td>
+<td>-0.088</td>
+<td>617.61</td>
+<td>633.71</td>
+</tr>
+<tr class="odd">
+<td>ETSX(A,A,A), with controls</td>
+<td>Yes</td>
+<td>2.125</td>
+<td>2.647</td>
+<td>-0.600</td>
+<td>681.68</td>
+<td>737.43</td>
+</tr>
+<tr class="even">
+<td>Regression + seasonal-naive errors</td>
+<td>Yes</td>
+<td>2.982</td>
+<td>3.594</td>
+<td>-1.369</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Seasonal naive, unadjusted</td>
+<td>No</td>
+<td>2.971</td>
+<td>3.958</td>
+<td>-0.773</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">Fit: 2010–2019. Fixed-origin validation: 2020–2021. Errors are billion gallons per month; mean error = actual − predicted. Lower MAE/RMSE is better. AIC/BIC describe each model's own fit and should not be ranked across different integration/initialization schemes.</p>
+</div>
+</div></div><div class="tab-pane html-fill-item html-fill-container" role="tabpanel" id="card-tabset-9-2"><div class="card-body html-fill-item html-fill-container" data-title="Forecast uncertainty">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="9">
+<table class="dataframe results-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">Months above 95% upper bound</th>
+<th data-quarto-table-cell-role="th">Total gap (bn gal)</th>
+<th data-quarto-table-cell-role="th">Two-sided p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Month dummies + AR(1)</td>
+<td>19</td>
+<td>297.3</td>
+<td><strong>&lt; .001</strong></td>
+</tr>
+<tr class="even">
+<td>AR(1) + seasonal AR(1)</td>
+<td>9</td>
+<td>275.5</td>
+<td><strong>&lt; .001</strong></td>
+</tr>
+<tr class="odd">
+<td>Seasonally differenced SARIMAX</td>
+<td>12</td>
+<td>297.3</td>
+<td><strong>&lt; .001</strong></td>
+</tr>
+<tr class="even">
+<td>ETSX(A,A,A), with controls</td>
+<td>4</td>
+<td>394.8</td>
+<td>0.1541 †</td>
+</tr>
+<tr class="odd">
+<td>ETS(A,A,A), unadjusted</td>
+<td>1</td>
+<td>288.4</td>
+<td>0.4448</td>
+</tr>
+<tr class="even">
+<td>Regression + seasonal-naive errors</td>
+<td>1</td>
+<td>226.6</td>
+<td><strong>0.0368</strong> †</td>
+</tr>
+<tr class="odd">
+<td>Seasonal naive, unadjusted</td>
+<td>1</td>
+<td>324.2</td>
+<td><strong>0.0108</strong></td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">Bold p-values are below .05. Counts refer to pointwise monthly prediction intervals, not separate significance tests. Cumulative-gap p-values are Gaussian model-conditional checks using cross-month forecast covariance. Parameters and supplied controls are fixed; parameter-estimation and model-selection uncertainty are excluded. † Residual-dependence flags remain for ETSX and regression + seasonal-naive errors.</p>
+</div>
+</div></div><div class="tab-pane html-fill-item html-fill-container" role="tabpanel" id="card-tabset-9-3"><div class="card-body html-fill-item html-fill-container" data-title="Annual gaps">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="10">
+<table class="dataframe results-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">Model</th>
+<th data-quarto-table-cell-role="th">2022</th>
+<th data-quarto-table-cell-role="th">2023</th>
+<th data-quarto-table-cell-role="th">2024</th>
+<th data-quarto-table-cell-role="th">2025</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"></th>
+<td>Month dummies + AR(1)</td>
+<td>77.5</td>
+<td>70.6</td>
+<td>68.8</td>
+<td>80.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<td>AR(1) + seasonal AR(1)</td>
+<td>75.1</td>
+<td>64.5</td>
+<td>60.5</td>
+<td>75.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"></th>
+<td>Seasonally differenced SARIMAX</td>
+<td>77.5</td>
+<td>70.6</td>
+<td>68.8</td>
+<td>80.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<td>ETSX(A,A,A), with controls</td>
+<td>90.2</td>
+<td>95.0</td>
+<td>102.4</td>
+<td>107.2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"></th>
+<td>ETS(A,A,A), unadjusted</td>
+<td>77.1</td>
+<td>73.9</td>
+<td>62.6</td>
+<td>74.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<td>Regression + seasonal-naive errors</td>
+<td>64.6</td>
+<td>52.8</td>
+<td>48.5</td>
+<td>60.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"></th>
+<td>Seasonal naive, unadjusted</td>
+<td>79.7</td>
+<td>80.7</td>
+<td>73.7</td>
+<td>90.0</td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">Billion gallons per year. Positive values mean actual intake exceeded the annual point prediction. Positive gaps do not by themselves establish statistical significance.</p>
+</div>
+</div></div><div class="tab-pane html-fill-item html-fill-container" role="tabpanel" id="card-tabset-9-4"><div class="card-body html-fill-item html-fill-container" data-title="Structural-break checks">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="11">
+<table class="dataframe results-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Series / sample</th>
+<th data-quarto-table-cell-role="th">Strongest candidate</th>
+<th data-quarto-table-cell-role="th">Dates searched</th>
+<th data-quarto-table-cell-role="th">QLR</th>
+<th data-quarto-table-cell-role="th">Bootstrap p</th>
+<th data-quarto-table-cell-role="th">Replications</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unadjusted intake, 2010–2021</td>
+<td>Jul 2015</td>
+<td>73</td>
+<td>3.417</td>
+<td>0.455</td>
+<td>199</td>
+</tr>
+<tr class="even">
+<td>Unadjusted intake, 2010–2025</td>
+<td>Jan 2022</td>
+<td>121</td>
+<td>21.619</td>
+<td>0.010</td>
+<td>199</td>
+</tr>
+<tr class="odd">
+<td>Consistent-reporting sensitivity, 2010–2021</td>
+<td>Jul 2015</td>
+<td>73</td>
+<td>6.541</td>
+<td>0.170</td>
+<td>199</td>
+</tr>
+</tbody>
+</table>
+<p class="table-note">Every eligible monthly break date is searched, leaving at least 36 observations on each side. The p-value is for the overall search, not an unadjusted test at the maximizer. Unadjusted intake uses the original SARIMA error specification; this is separate from the controlled forecast comparisons.</p>
+</div>
+</div></div></div><bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Annual gaps · actual minus predicted" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Annual gaps · actual minus predicted
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output cell-output-display html-fill-item html-fill-container" data-execution_count="12">
+<div style="height:100%; width:100%;" class="html-fill-item html-fill-container">                            <div id="990fbddb-24e3-49cc-8c84-eebccc061f70" class="plotly-graph-div html-fill-item html-fill-container" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("990fbddb-24e3-49cc-8c84-eebccc061f70")) {                    Plotly.newPlot(                        "990fbddb-24e3-49cc-8c84-eebccc061f70",                        [{"hovertemplate":"%{y:.1f} billion gallons\u003cextra\u003e%{fullData.name}\u003c\u002fextra\u003e","line":{"color":"#165A96","width":2},"mode":"lines+markers","name":"Month dummies + AR(1)","x":{"dtype":"i2","bdata":"5gfnB+gH6Qc="},"y":{"dtype":"f8","bdata":"uObD0U5eU0B+WyXt5KdRQLC69PLuMVFASMbCgpMbVEA="},"type":"scatter"},{"hovertemplate":"%{y:.1f} billion gallons\u003cextra\u003e%{fullData.name}\u003c\u002fextra\u003e","line":{"color":"#33816A","width":2},"mode":"lines+markers","name":"AR(1) + seasonal AR(1)","x":{"dtype":"i2","bdata":"5gfnB+gH6Qc="},"y":{"dtype":"f8","bdata":"sE+e02TJUkBYo92O8h5QQDmrOHk4QU5Ak8TvbOPWUkA="},"type":"scatter"},{"hovertemplate":"%{y:.1f} billion gallons\u003cextra\u003e%{fullData.name}\u003c\u002fextra\u003e","line":{"color":"#D77720","width":2},"mode":"lines+markers","name":"Seasonally differenced SARIMAX","x":{"dtype":"i2","bdata":"5gfnB+gH6Qc="},"y":{"dtype":"f8","bdata":"rm9e5ZddU0D2ZwCgSqdRQHKvaj5TMVFAbjrr3voaVEA="},"type":"scatter"},{"hovertemplate":"%{y:.1f} billion gallons\u003cextra\u003e%{fullData.name}\u003c\u002fextra\u003e","line":{"color":"#8656A5","width":2},"mode":"lines+markers","name":"ETSX(A,A,A), with controls","x":{"dtype":"i2","bdata":"5gfnB+gH6Qc="},"y":{"dtype":"f8","bdata":"z\u002f\u002fRsFOPVkA\u002fi0G6l8FXQFpt24UKmFlAIsqqfsDKWkA="},"type":"scatter"},{"hovertemplate":"%{y:.1f} billion gallons\u003cextra\u003e%{fullData.name}\u003c\u002fextra\u003e","line":{"color":"#74808B","width":2},"mode":"lines+markers","name":"ETS(A,A,A), unadjusted","x":{"dtype":"i2","bdata":"5gfnB+gH6Qc="},"y":{"dtype":"f8","bdata":"8uRP06JEU0BQ4u3wh3hSQPPl8PghUk9AsArij9+wUkA="},"type":"scatter"},{"hovertemplate":"%{y:.1f} billion gallons\u003cextra\u003e%{fullData.name}\u003c\u002fextra\u003e","line":{"color":"#A57A34","width":2},"mode":"lines+markers","name":"Regression + seasonal-naive errors","x":{"dtype":"i2","bdata":"5gfnB+gH6Qc="},"y":{"dtype":"f8","bdata":"TvBC34UpUEDXxm2WMWNKQHKRfKm2Q0hAGBIc6mtTTkA="},"type":"scatter"},{"hovertemplate":"%{y:.1f} billion gallons\u003cextra\u003e%{fullData.name}\u003c\u002fextra\u003e","line":{"color":"#4E5965","width":2},"mode":"lines+markers","name":"Seasonal naive, unadjusted","x":{"dtype":"i2","bdata":"5gfnB+gH6Qc="},"y":{"dtype":"f8","bdata":"KJzT6DLuU0BeUeIkIS9UQN+Z3U6zbFJAbum3AIuBVkA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"l":58,"r":20,"t":15,"b":65},"font":{"family":"Segoe UI, Arial, sans-serif","size":12,"color":"#243849"},"legend":{"orientation":"h","y":-0.25,"x":0,"font":{"size":10}},"autosize":true,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"white","hovermode":"x unified","yaxis":{"title":{"text":"Annual gap, billion gallons"},"gridcolor":"#E8EDF2","zerolinecolor":"#BEC8D1"},"xaxis":{"title":{},"showgrid":false,"dtick":1},"shapes":[{"line":{"color":"#798896","width":1},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}]},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+</div>
+<div id="study-sources" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-study-sources">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 55fr) minmax(3em, 45fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-title="Study design" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Study design
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<p><strong>Question:</strong> Did intake after 2021 exceed what the pre-2022 pattern predicts?</p>
+<ul>
+<li><strong>Initial fitting:</strong> January 2010–December 2019.</li>
+<li><strong>Fixed-origin validation:</strong> January 2020–December 2021.</li>
+<li><strong>Final estimation:</strong> January 2010–December 2021.</li>
+<li><strong>Comparison:</strong> January 2022–December 2025.</li>
+</ul>
+<p>Temperature and precipitation are monthly county observations. Their regional series use fixed population weights based on mean annual county population in 2010–2019, restricted to the 31 counties contributing qualifying intake during initial fitting. July 1 annual population estimates are repeated within each calendar year and summed across those counties.</p>
+<p>ETS without controls has the lowest validation RMSE. AR(1) plus seasonal AR(1) is the strongest controlled model by that criterion. The ranking changes in 2022–2025, when regression plus seasonal-naive errors has the lowest RMSE. The paper reports these periods separately.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-title="Paper, repository and data" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Paper, repository and data
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<p><a href="paper.pdf">Read the paper (PDF)</a> · <a href="https://github.com/delhierromichael3-hash/Texas-Water-Forecasting-Data-Center">GitHub repository</a> · <a href="https://github.com/delhierromichael3-hash/Texas-Water-Forecasting-Data-Center#replication">Replication instructions</a></p>
+<p><strong>Sources:</strong> <a href="https://www.twdb.texas.gov/waterplanning/waterusesurvey/estimates/">TWDB water-use survey estimates</a>, <a href="https://comptroller.texas.gov/taxes/data-centers/">Texas Comptroller data-center exemption records</a>, <a href="https://www.census.gov/programs-surveys/popest.html">Census county population estimates</a>, and <a href="https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00005">NOAA NCEI nClimDiv temperature and precipitation</a>.</p>
+<p><strong>Download the dashboard data:</strong> <a href="downloads/model_monthly.csv">Monthly intake and controls</a> · <a href="downloads/monthly_predictions.csv">All monthly predictions and bands</a> · <a href="downloads/validation_scores.csv">Validation accuracy</a> · <a href="downloads/cumulative_gap_tests.csv">Cumulative-gap tests</a>.</p>
+<p>This dashboard reads committed study outputs. The repository contains the source inputs, analysis code and instructions for rebuilding them.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden html-fill-item html-fill-container">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /container fluid -->
+
+<script type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (_event) {
+  if (window.bslib.Card) {
+    window.bslib.Card.initializeAllCards();
+  }
+}); 
+</script>
+  
+
+
+
+</body></html>

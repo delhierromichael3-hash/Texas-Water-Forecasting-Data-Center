@@ -1,0 +1,34 @@
+fips,county,initial_training_months_with_intake,included_in_controls,reason
+48011,ARMSTRONG,120,True,Qualifying intake observed in initial training
+48021,BASTROP,120,True,Qualifying intake observed in initial training
+48027,BELL,120,True,Qualifying intake observed in initial training
+48029,BEXAR,120,True,Qualifying intake observed in initial training
+48033,BORDEN,120,True,Qualifying intake observed in initial training
+48041,BRAZOS,120,True,Qualifying intake observed in initial training
+48065,CARSON,120,True,Qualifying intake observed in initial training
+48075,CHILDRESS,0,False,No qualifying intake observed in initial training
+48085,COLLIN,120,True,Qualifying intake observed in initial training
+48113,DALLAS,120,True,Qualifying intake observed in initial training
+48121,DENTON,120,True,Qualifying intake observed in initial training
+48125,DICKENS,120,True,Qualifying intake observed in initial training
+48135,ECTOR,120,True,Qualifying intake observed in initial training
+48141,EL PASO,120,True,Qualifying intake observed in initial training
+48139,ELLIS,120,True,Qualifying intake observed in initial training
+48201,HARRIS,120,True,Qualifying intake observed in initial training
+48217,HILL,120,True,Qualifying intake observed in initial training
+48325,MEDINA,120,True,Qualifying intake observed in initial training
+48331,MILAM,120,True,Qualifying intake observed in initial training
+48335,MITCHELL,120,True,Qualifying intake observed in initial training
+48349,NAVARRO,120,True,Qualifying intake observed in initial training
+48353,NOLAN,120,True,Qualifying intake observed in initial training
+48355,NUECES,120,True,Qualifying intake observed in initial training
+48359,OLDHAM,120,True,Qualifying intake observed in initial training
+48371,PECOS,120,True,Qualifying intake observed in initial training
+48389,REEVES,120,True,Qualifying intake observed in initial training
+48417,SHACKELFORD,0,False,No qualifying intake observed in initial training
+48439,TARRANT,120,True,Qualifying intake observed in initial training
+48441,TAYLOR,120,True,Qualifying intake observed in initial training
+48453,TRAVIS,120,True,Qualifying intake observed in initial training
+48475,WARD,120,True,Qualifying intake observed in initial training
+48491,WILLIAMSON,120,True,Qualifying intake observed in initial training
+48495,WINKLER,120,True,Qualifying intake observed in initial training

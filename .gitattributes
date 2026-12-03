@@ -1,2 +1,18 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve the exact input and result bytes used by provenance hashes.
+*.csv -text
+*.zip -text
+*.xlsx -text
+*.png -text
+*.pdf -text
+*.docx -text
+*.py text eol=lf
+*.qmd text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.scss text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.lock text eol=lf
+

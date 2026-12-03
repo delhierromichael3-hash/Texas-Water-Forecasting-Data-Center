@@ -1,0 +1,30 @@
+project:
+  type: default
+  output-dir: ../docs
+  resources:
+    - paper.pdf
+    - downloads/
+    - plotly.min.js
+
+execute:
+  echo: false
+  warning: false
+  error: false
+  cache: false
+
+format:
+  dashboard:
+    include-in-header:
+      text: |
+        <script src="plotly.min.js"></script>
+    theme: [cosmo, dashboard-theme.scss]
+    orientation: rows
+    scrolling: false
+    nav-buttons:
+      - icon: github
+        href: https://github.com/delhierromichael3-hash/Texas-Water-Forecasting-Data-Center
+        aria-label: GitHub repository
+      - icon: file-earmark-pdf
+        href: paper.pdf
+        aria-label: Read the paper
+

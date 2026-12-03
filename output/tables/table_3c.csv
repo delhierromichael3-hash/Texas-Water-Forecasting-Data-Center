@@ -1,0 +1,12 @@
+Statistic,"Plain seasonal naive
+Unadjusted","Regression + seasonal-
+naive errors"
+Weather/population controls,No,Yes
+Temperature (°F),—,0.638
+Precipitation (inches),—,-0.942
+Population (millions),—,1.186
+Validation MAE,2.971,2.982
+Validation RMSE,3.958,3.594
+Mean actual minus forecast,-0.773,-1.369
+"Approx. Ljung–Box p, 12 lags",—,<0.001
+"Approx. Ljung–Box p, 24 lags",—,<0.001

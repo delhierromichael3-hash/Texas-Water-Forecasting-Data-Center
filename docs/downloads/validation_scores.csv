@@ -1,0 +1,8 @@
+stage,model,MAE,RMSE,mean_actual_minus_forecast,months,information_set,converged,AIC_record_only,BIC_record_only
+2020–2021 validation,"ETSX(A,A,A) + controls",2.1252571241853606,2.646621917728583,-0.5995683985459802,24,conditional on observed weather/population,True,681.6777924725505,737.4276273281914
+2020–2021 validation,Regression + seasonal-naive errors,2.9822296775200514,3.593554989803818,-1.368766712383868,24,conditional on observed weather/population,True,,
+2020–2021 validation,"ETS(A,A,A), unadjusted",1.8560724683703549,2.479397442683985,0.4222154742568991,24,unadjusted intake-only benchmark,True,713.4966128525305,763.6714642226073
+2020–2021 validation,"Seasonal naive, unadjusted",2.9714416112500017,3.9580195585276075,-0.7732714839166676,24,unadjusted intake-only benchmark,,,
+2020–2021 validation,Month dummies + AR1,2.2282462490007906,2.639943037852009,-0.08818863628306979,24,conditional on observed weather/population,True,663.5227791700777,710.9101387973725
+2020–2021 validation,AR1 + seasonal AR1,2.087385092647019,2.5651481095433093,-0.7934408515762875,24,conditional on observed weather/population,True,714.8262874704338,734.3387296699082
+2020–2021 validation,Adjusted SARIMA,2.228393928579963,2.6401246441159016,-0.08751195146883776,24,conditional on observed weather/population,True,617.6144484299034,633.7072357926487

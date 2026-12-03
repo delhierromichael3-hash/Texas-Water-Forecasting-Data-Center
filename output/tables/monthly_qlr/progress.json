@@ -1,0 +1,20 @@
+{
+  "original_training": {
+    "completed": 199,
+    "required": 199,
+    "observed_QLR": 3.417255549155584,
+    "strongest_month": "2015-07-01"
+  },
+  "original_full": {
+    "completed": 199,
+    "required": 199,
+    "observed_QLR": 21.61923234663152,
+    "strongest_month": "2022-01-01"
+  },
+  "consistent_training": {
+    "completed": 199,
+    "required": 199,
+    "observed_QLR": 6.541285252502917,
+    "strongest_month": "2015-07-01"
+  }
+}

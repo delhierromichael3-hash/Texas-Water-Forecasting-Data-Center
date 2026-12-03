@@ -1,0 +1,5 @@
+reporting_group,utility_county_pairs,observed_billion_gallons_2021,observed_billion_gallons_2022,contribution_to_observed_change_billion_gallons,pairs_with_partial_year_reporting
+Observed in both years,800,722.586123228,802.171006254,79.58488302599994,0
+Newly observed in second year,11,0.0,0.2588264,0.2588264,0
+No longer observed in second year,6,0.121852158,0.0,-0.121852158,0
+Total observed change,817,722.707975386,802.429832654,79.72185726800001,0

@@ -1,0 +1,15 @@
+{
+  "completed_UTC": "2026-11-29T12:03:23.279918+00:00",
+  "cases": [
+    "original_training",
+    "original_full",
+    "consistent_training"
+  ],
+  "repetitions": 199,
+  "elapsed_minutes": 0.06731924833317558,
+  "recovered_replications": [
+    "original_full_recovered_140.json",
+    "original_full_recovered_31.json"
+  ],
+  "note": "Every replication ID is present; no failed replications were discarded from the final p-values."
+}

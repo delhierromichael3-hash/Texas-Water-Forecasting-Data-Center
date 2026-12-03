@@ -1,0 +1,8 @@
+model,months,above_upper_95,within_95,below_lower_95
+Month dummies + AR1,48,19,28,1
+AR1 + seasonal AR1,48,9,39,0
+Adjusted SARIMA,48,12,36,0
+"ETSX(A,A,A) + controls",48,4,44,0
+"ETS(A,A,A), unadjusted",48,1,47,0
+Regression + seasonal-naive errors,48,1,47,0
+"Seasonal naive, unadjusted",48,1,47,0

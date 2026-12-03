@@ -1,0 +1,3 @@
+stage,time_population_correlation,time_VIF_given_all_other_regressors,standardized_design_condition_number,high_overlap_descriptive_flag,note
+2020–2021 validation,0.9921996750909099,187.26176200347373,28.87567575771123,True,"VIF > 10 is a descriptive flag, not a significance test or automatic exclusion rule."
+2022–2025 sensitivity,0.9907305873286363,90.4895702278269,20.038167194911754,True,"VIF > 10 is a descriptive flag, not a significance test or automatic exclusion rule."

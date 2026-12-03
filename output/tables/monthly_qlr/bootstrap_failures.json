@@ -1,0 +1,10 @@
+[
+  {
+    "case": "original_full",
+    "error": "ML fit failed verification: {'fopt': np.float64(2.625094723552249), 'gopt': array([1.60843339e-05, 7.55666640e-06, 1.87882598e-05, 4.89950303e-06]), 'fcalls': 35, 'warnflag': 0, 'converged': True, 'iterations': 5} | {'fopt': np.float64(2.6250827989032373), 'gopt': array([ 7.36344319e-06,  4.85056439e-06,  7.22488736e-06, -3.94755340e-06]), 'fcalls': 70, 'warnflag': 0, 'converged': True, 'iterations': 11}"
+  },
+  {
+    "case": "original_full",
+    "error": "ML fit failed verification: {'fopt': np.float64(2.7560806504461675), 'gopt': array([1.38142831e-06, 5.72084602e-06, 1.30101707e-05, 2.27728947e-06]), 'fcalls': 60, 'warnflag': 0, 'converged': True, 'iterations': 10} | {'fopt': np.float64(2.756082103999129), 'gopt': array([ 6.75477452e-06, -1.15147891e-06,  1.47303947e-05, -4.16910950e-06]), 'fcalls': 75, 'warnflag': 0, 'converged': True, 'iterations': 14}"
+  }
+]

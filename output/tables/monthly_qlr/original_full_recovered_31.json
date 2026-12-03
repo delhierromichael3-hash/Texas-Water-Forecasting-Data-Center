@@ -1,0 +1,8 @@
+{
+  "replication": 31,
+  "bootstrap_QLR": 1.9039578070119205,
+  "exceeds_observed": false,
+  "optimizer": "Null-based starts; default-start verification at maximum",
+  "case": "original_full",
+  "source_sha256": "1dd5ce5e0792d2b1d0bb9b741965dfad8f75601d579d6e0a845ab942ba7a09d4"
+}

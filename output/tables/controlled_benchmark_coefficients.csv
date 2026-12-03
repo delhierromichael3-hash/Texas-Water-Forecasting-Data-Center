@@ -1,0 +1,13 @@
+stage,model,control,coefficient_original_units,unit,training_center,training_scale
+2020–2021 validation,"ETSX(A,A,A) + controls",temperature_F,0.20063820542978833,billion gallons per degree Fahrenheit,68.16228365962908,13.15181351928622
+2020–2021 validation,"ETSX(A,A,A) + controls",precipitation_in,-0.8238679730996675,billion gallons per inch of monthly precipitation,3.225000558860725,2.3251396094120094
+2020–2021 validation,"ETSX(A,A,A) + controls",population_million,-8.25531833565731,billion gallons per million residents,16.6676292,0.8356037653878543
+2020–2021 validation,Regression + seasonal-naive errors,temperature_F,0.6379734548107284,billion gallons per degree Fahrenheit,68.16228365962908,13.15181351928622
+2020–2021 validation,Regression + seasonal-naive errors,precipitation_in,-0.9418441149735057,billion gallons per inch of monthly precipitation,3.225000558860725,2.3251396094120094
+2020–2021 validation,Regression + seasonal-naive errors,population_million,1.1859250767321787,billion gallons per million residents,16.6676292,0.8356037653878543
+2022–2025 comparison,"ETSX(A,A,A) + controls",temperature_F,0.16320249230802025,billion gallons per degree Fahrenheit,68.20874173985537,12.967905658914995
+2022–2025 comparison,"ETSX(A,A,A) + controls",precipitation_in,-0.7904747777685505,billion gallons per inch of monthly precipitation,3.2323233594605107,2.2358219653324456
+2022–2025 comparison,"ETSX(A,A,A) + controls",population_million,-7.979668237656227,billion gallons per million residents,16.911170416666668,0.937704330818663
+2022–2025 comparison,Regression + seasonal-naive errors,temperature_F,0.5413861049300753,billion gallons per degree Fahrenheit,68.20874173985537,12.967905658914995
+2022–2025 comparison,Regression + seasonal-naive errors,precipitation_in,-0.9033577412534667,billion gallons per inch of monthly precipitation,3.2323233594605107,2.2358219653324456
+2022–2025 comparison,Regression + seasonal-naive errors,population_million,0.9544262782216011,billion gallons per million residents,16.911170416666668,0.937704330818663

@@ -1,0 +1,8 @@
+model,months_above_upper_95,cumulative_gap_two_sided_p,display_p,significant_5pct,residual_dependence_warning
+Month dummies + AR(1),19,1.6531987521425287e-10,< .001,True,False
+AR(1) + seasonal AR(1),9,0.0002861117016202299,< .001,True,False
+Seasonally differenced SARIMAX,12,1.0699703314601386e-07,< .001,True,False
+"ETSX(A,A,A)",4,0.15414136863317068,0.154†,False,True
+"ETS(A,A,A), unadjusted",1,0.4448384163201895,0.445,False,False
+Regression + seasonal-naive errors,1,0.03679321785062713,0.0368†,True,True
+"Seasonal naive, unadjusted",1,0.010798198178254758,0.0108,True,False

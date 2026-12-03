@@ -1,0 +1,40 @@
+{
+  "training_start": "2010-01",
+  "training_end": "2019-12",
+  "monthly_observations": 120,
+  "validation_or_comparison_observations_used": false,
+  "adf_max_lags": 24,
+  "adf_lag_selection": "AIC",
+  "kpss_bandwidth": "auto",
+  "adf_rows_with_residual_correlation_flag": 2,
+  "descriptive_trends": {
+    "annual_population_observations": 10,
+    "population_first_year": 2010,
+    "population_last_year": 2019,
+    "population_first_estimate": 15316933,
+    "population_last_estimate": 17858782,
+    "population_linear_slope_people_per_year_descriptive": 290094.71515151503,
+    "population_linear_fit_r_squared_descriptive": 0.9943351817769401,
+    "month_adjusted_water_linear_slope_billion_gallons_per_year_descriptive": 0.03954576055487287,
+    "formal_population_unit_root_test_run": false
+  },
+  "interpretation": {
+    "adf_null": "Unit root in the input series under the stated test equation.",
+    "kpss_null": "Level stationarity with a constant, or trend stationarity with constant plus linear trend.",
+    "terms": "Constant and constant-plus-trend are test-equation assumptions. Neither label means that the input was differenced.",
+    "versions": "The levels table uses original monthly values. The separate seasonal-difference table tests an exploratory transformation, not a requirement to use it in a model.",
+    "seasonal_difference": "Stationarity after a 12-month difference does not establish that seasonal differencing was necessary. ADF/KPSS are not dedicated seasonal-unit-root tests.",
+    "adf_diagnostics": "Breusch-Godfrey checks the fitted ADF regression's residual autocorrelation through lag 12. These p-values are approximate diagnostics, not unit-root p-values. Flagged ADF results need caution.",
+    "kpss_bounds": "The returned KPSS p-value is capped by its lookup table. Endpoints are displayed conservatively as >=0.100 or <=0.010, with original warnings retained.",
+    "month_adjustment": "Calendar-month effects are estimated on initial training only and used for descriptive ACF/PACF and trend plots. Standard unit-root p-values are not applied to these estimated residuals.",
+    "population": "Annual population repeated within a year is not 120 independent population estimates. With only 10 annual training observations, population is reviewed descriptively. Repeating it monthly does not resolve stationarity or justify an ordinary unit-root test as if measured monthly.",
+    "trend": "A high descriptive trend R-squared does not prove trend stationarity. Population and a separate time trend may overlap strongly; their joint use needs review.",
+    "model_choice": "No differencing, detrending, seasonal dummy, AR, or MA specification is selected automatically. Dynamic-regression error diagnostics and pre-2022 validation still matter.",
+    "comparison_with_draft": "These checks use 2010\u20132019 initial training, not the draft's longer 2010\u20132021 period. Different periods, lag settings, and deterministic terms can produce different p-values."
+  },
+  "references": {
+    "adf": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html",
+    "kpss": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html",
+    "regression_errors": "https://otexts.com/fpp3/dynamic-regression.html"
+  }
+}

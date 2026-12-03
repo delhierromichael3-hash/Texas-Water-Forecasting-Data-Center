@@ -1,0 +1,143 @@
+---
+title: "Texas Water Intake & Data Centers"
+author: "Michael Del Hierro · ECON 5371"
+jupyter: python3
+---
+
+```{python}
+#| include: false
+from dashboard_helpers import *
+import plotly.io as pio
+pio.renderers.default = "plotly_mimetype"
+monthly, forecasts, validation, gaps, tests, qlr, sites = load_data()
+best = validation.loc[validation.RMSE.idxmin()]
+```
+
+# Overview
+
+## Row {height=18%}
+
+```{python}
+#| content: valuebox
+#| title: Monthly observations
+#| icon: calendar3
+#| color: primary
+dict(value=f"{len(monthly):,}")
+```
+
+```{python}
+#| content: valuebox
+#| title: Sample period
+#| icon: calendar-range
+#| color: primary
+dict(value=f"{monthly.date.min():%Y}–{monthly.date.max():%Y}")
+```
+
+```{python}
+#| content: valuebox
+#| title: Lowest validation RMSE · billion gal/month
+#| icon: graph-down
+#| color: primary
+dict(value=f"{best.RMSE:.3f}")
+```
+
+## Row {height=58%}
+
+### Column {width=70%}
+
+```{python}
+#| title: Monthly self-supplied water intake
+show_plot(raw_series(monthly))
+```
+
+### Column {width=30%}
+
+```{python}
+#| title: Data-center certifications
+show_plot(certification_chart(sites, monthly))
+```
+
+## Row {height=24%}
+
+::: {.card title="What the comparison shows"}
+All seven models produce annual point predictions below actual intake in 2022–2025. Most months nevertheless remain inside each model's 95% prediction interval, and cumulative-gap evidence varies by model. Use **Forecasts** to compare individual paths and **Results** for accuracy and uncertainty tests.
+
+The sample contains 33 counties selected from data-center certification records; 31 contribute qualifying self-supplied intake. Purchased water and reuse are excluded. Certifications record exemption eligibility, rather than facility opening dates.
+:::
+
+# Forecasts
+
+## Row {height=74%}
+
+```{python}
+#| title: Actual intake, predictions and monthly uncertainty · 2022–2025
+show_plot(forecast_chart(forecasts))
+```
+
+## Row {height=26%}
+
+::: {.card title="Reading this chart"}
+Choose any of the seven models from the dropdown. The black line shows actual intake, the colored line shows its point prediction, and shading shows its pointwise 95% prediction interval. Red markers identify observations above the upper bound.
+
+All predictions originate in December 2021, after refitting on 2010–2021. Later intake is not used to update predictions. Controlled models receive observed temperature, precipitation and population. Bands condition on fitted parameters and supplied controls; they exclude parameter-estimation and model-selection uncertainty. Residual-dependence flags remain for ETSX and regression + seasonal-naive errors.
+:::
+
+# Results
+
+## Row {.tabset height=58%}
+
+```{python}
+#| title: Validation accuracy
+validation_table(validation)
+```
+
+```{python}
+#| title: Forecast uncertainty
+uncertainty_table(forecasts, tests)
+```
+
+```{python}
+#| title: Annual gaps
+annual_table(gaps)
+```
+
+```{python}
+#| title: Structural-break checks
+qlr_table(qlr)
+```
+
+## Row {height=42%}
+
+```{python}
+#| title: Annual gaps · actual minus predicted
+show_plot(annual_chart(gaps))
+```
+
+# Study & Sources
+
+## Row {height=55%}
+
+::: {.card title="Study design"}
+**Question:** Did intake after 2021 exceed what the pre-2022 pattern predicts?
+
+- **Initial fitting:** January 2010–December 2019.
+- **Fixed-origin validation:** January 2020–December 2021.
+- **Final estimation:** January 2010–December 2021.
+- **Comparison:** January 2022–December 2025.
+
+Temperature and precipitation are monthly county observations. Their regional series use fixed population weights based on mean annual county population in 2010–2019, restricted to the 31 counties contributing qualifying intake during initial fitting. July 1 annual population estimates are repeated within each calendar year and summed across those counties.
+
+ETS without controls has the lowest validation RMSE. AR(1) plus seasonal AR(1) is the strongest controlled model by that criterion. The ranking changes in 2022–2025, when regression plus seasonal-naive errors has the lowest RMSE. The paper reports these periods separately.
+:::
+
+## Row {height=45%}
+
+::: {.card title="Paper, repository and data"}
+[Read the paper (PDF)](paper.pdf) · [GitHub repository](https://github.com/delhierromichael3-hash/Texas-Water-Forecasting-Data-Center) · [Replication instructions](https://github.com/delhierromichael3-hash/Texas-Water-Forecasting-Data-Center#replication)
+
+**Sources:** [TWDB water-use survey estimates](https://www.twdb.texas.gov/waterplanning/waterusesurvey/estimates/), [Texas Comptroller data-center exemption records](https://comptroller.texas.gov/taxes/data-centers/), [Census county population estimates](https://www.census.gov/programs-surveys/popest.html), and [NOAA NCEI nClimDiv temperature and precipitation](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00005).
+
+**Download the dashboard data:** [Monthly intake and controls](downloads/model_monthly.csv) · [All monthly predictions and bands](downloads/monthly_predictions.csv) · [Validation accuracy](downloads/validation_scores.csv) · [Cumulative-gap tests](downloads/cumulative_gap_tests.csv).
+
+This dashboard reads committed study outputs. The repository contains the source inputs, analysis code and instructions for rebuilding them.
+:::

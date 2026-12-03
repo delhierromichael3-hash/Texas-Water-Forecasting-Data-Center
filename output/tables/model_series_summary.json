@@ -1,0 +1,47 @@
+{
+  "monthly_rows": 192,
+  "intended_counties": 33,
+  "contributing_counties": 31,
+  "excluded_from_control_aggregates": [
+    "CHILDRESS",
+    "SHACKELFORD"
+  ],
+  "water_totals_reconciled_to_preparation": true,
+  "initial_training": [
+    "2010-01",
+    "2019-12"
+  ],
+  "validation": [
+    "2020-01",
+    "2021-12"
+  ],
+  "final_model_refit_period": [
+    "2010-01",
+    "2021-12"
+  ],
+  "comparison": [
+    "2022-01",
+    "2025-12"
+  ],
+  "weather_weighting_years": [
+    2010,
+    2019
+  ],
+  "weight_sum": 0.9999999999999999,
+  "temperature_unit": "F",
+  "input": "Data/processed/county_monthly.csv",
+  "definitions": {
+    "sample": "County inclusion uses any qualifying self-supplied intake in initial training only. No utilities are dropped. Original 33-county water totals must reconcile exactly within 0.001 gallon.",
+    "outcome": "Observed self-supplied groundwater and surface-water intake by County Used. Purchased intake and reuse are excluded.",
+    "weights": "A county's mean annual population in initial training divided by the sum of those means. Annual observations counted once. Weights remain fixed in all periods and sum to one.",
+    "weather": "Weighted averages of county monthly values, not sums of county precipitation depths. No weather units are converted or monthly values imputed.",
+    "temperature": "Original CSV scale retained. Confirm source units before interpreting coefficients or deriving cooling degree days. Monthly mean temperature is not a cooling-degree-day measure.",
+    "population": "Sum of annual July 1 county estimates, repeated within each year. January steps reflect assignment of annual estimates, not measured January population jumps.",
+    "population_vintages": "2010\u20132019 and 2020\u20132025 use different Census estimate series. Census-base/vintage changes may affect the 2019\u20132020 change.",
+    "geography": "County population/weather are aggregate proxies, not the exact service areas or populations served by individual utilities.",
+    "reporting": "Reporting_utility_county_pairs is the sum of county reporting counts. It is not a count of unique utilities across all counties. Original reporting-composition limitations remain.",
+    "periods": "Initial training and validation are for model comparison. Final selected models are refit on both before examining the comparison period.",
+    "post_2021_controls": "Observed weather and population support retrospective conditional predictions. They were not all known in December 2021. Standard conditional intervals do not include uncertainty in the supplied controls.",
+    "model_status": "No model, stationarity test, transformation, or sensitivity exclusion has been fitted or selected by this script."
+  }
+}

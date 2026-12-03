@@ -1,0 +1,28 @@
+{
+  "primary_period": "2022\u20132025, all 48 months jointly",
+  "final_estimation_period": "2010\u20132021",
+  "models": [
+    "ETSX(A,A,A) + controls",
+    "Regression + seasonal-naive errors",
+    "ETS(A,A,A), unadjusted",
+    "Seasonal naive, unadjusted",
+    "Month dummies + AR1",
+    "AR1 + seasonal AR1",
+    "Adjusted SARIMA"
+  ],
+  "method": "Exact joint Gaussian forecast distribution. Each total variance is w'Cov(forecast errors)w; monthly covariance is retained. The two-sided p-value is 2*NormalSF(abs(gap/SD)). Upper-tail probability is supplementary, not the primary two-sided test.",
+  "SARIMAX": "Covariance starts from the first out-of-sample predicted state covariance and propagates transition, innovation and measurement covariance. Its diagonal is checked against get_forecast().var_pred_mean.",
+  "ETS": "Joint covariance is obtained from additive AAA innovation impulse responses: psi[0]=1; psi[j]=alpha+j*beta+gamma*I(j divisible by 12). Its diagonal is checked against the existing exact ETS/ETSX prediction intervals.",
+  "seasonal_naive": "Seasonal random-walk impulse response is one at multiples of 12 and zero elsewhere. Plain-naive innovation variance is estimated from pre-2022 seasonal differences. These assumptions may be inadequate when residual dependence remains.",
+  "limitations": [
+    "Estimated parameters, including regression coefficients and initial ETS states, are fixed. No parameter-estimation uncertainty is included.",
+    "Observed future controls are treated as given; uncertainty in them is not included.",
+    "Normal innovations and each model's covariance structure are assumed. Residual dependence warnings in controlled ETS/naive models weaken calibration of nominal p-values.",
+    "Specifications and the question were explored after observing post-2021 outcomes. P-values are exploratory model-conditional checks, not untouched confirmatory tests.",
+    "The total-period check is primary. Annual rows are supplementary and unadjusted for multiple testing. Different model results are sensitivity analyses, not independent replications."
+  ],
+  "references": {
+    "aggregate_intervals": "https://otexts.com/fpp3/practical.html#prediction-intervals-for-aggregates",
+    "ETS_prediction_variance": "https://otexts.com/fpp3/exponential-smoothing.html"
+  }
+}

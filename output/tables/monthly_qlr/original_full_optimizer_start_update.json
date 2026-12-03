@@ -1,0 +1,5 @@
+{
+  "previous": "Default starting parameters, nested-null recovery on failures; covariance SEs not computed",
+  "current": "Observed: default starts. Bootstrap: null-based starts with default-start peak verification; failed starts retried. Same likelihood; no covariance SEs.",
+  "note": "Completed default-start replications retained; both maximize the identical likelihood."
+}
